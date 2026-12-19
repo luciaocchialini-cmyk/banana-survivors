@@ -267,9 +267,30 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .tag.galtag{background:linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0)!important;background-size:200% 100%!important;animation:galx 2s linear infinite;color:var(--out)}
 @media(max-width:600px){#s-xmas .topbar{padding-right:178px!important}#s-xmas .topbar h2{font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
 @media(max-width:600px){.nm{display:none}}
+#loader{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:#22104a;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#ldc{position:absolute;inset:0;width:100%;height:100%;display:block}
+#loader .ldlogo{position:relative;margin-top:max(5vh,24px);padding:10px 34px 14px;background:linear-gradient(180deg,#7a3ad0,#4a1a96);border:6px solid var(--out);border-radius:26px;box-shadow:0 0 0 5px var(--yel),0 0 0 11px var(--out),0 14px 0 6px rgba(0,0,0,.35);text-align:center;animation:ldbob 1.6s ease-in-out infinite;transform-origin:50% 100%}
+#loader .ldlogo b{display:block;font-family:"Lilita One",sans-serif;line-height:.95;-webkit-text-stroke:3px var(--out);paint-order:stroke fill;text-shadow:0 5px 0 var(--out)}
+#loader .ldlogo b:first-child{color:var(--yel);font-size:clamp(38px,9vw,84px)}#loader .ldlogo b:last-child{color:var(--grn);font-size:clamp(30px,7vw,64px)}
+@keyframes ldbob{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}50%{transform:translateY(-10px) rotate(2deg) scale(1.04)}}
+#loader .ldbox{position:relative;margin-top:auto;margin-bottom:calc(max(80px,16vh) + max(100px,19vh) + 14px);width:min(560px,86vw);text-align:center}
+#ldtip{display:inline-block;background:rgba(20,8,44,.72);border:3px solid var(--out);border-radius:14px;padding:4px 12px;margin-top:6px}
+#loader .ldbar{height:30px;border:5px solid var(--out);border-radius:18px;background:#1a0d30;overflow:hidden;box-shadow:0 0 0 4px var(--pur),0 0 0 8px var(--out)}
+#ldfill{height:100%;width:0;border-radius:10px;background:repeating-linear-gradient(-45deg,#ffd21f 0 16px,#ffb000 16px 32px);background-size:45px 45px;animation:ldstripe .6s linear infinite;transition:width .15s;box-shadow:inset 0 4px 0 rgba(255,255,255,.45)}
+@keyframes ldstripe{to{background-position:45px 0}}
+#ldpct{font-family:"Lilita One",sans-serif;color:#fff;font-size:24px;margin-top:8px;-webkit-text-stroke:2px var(--out);paint-order:stroke fill}
+#ldtip{font-family:Fredoka,sans-serif;font-weight:600;color:#ffe9a8;font-size:clamp(14px,2.6vw,18px);min-height:24px;transition:opacity .25s;text-shadow:0 2px 0 var(--out)}
+#ldgo{display:none;margin-top:10px;font-family:"Lilita One",sans-serif;font-size:clamp(26px,5vw,40px);color:var(--yel);-webkit-text-stroke:2.5px var(--out);paint-order:stroke fill;text-shadow:0 4px 0 var(--out);animation:ldpulse .9s ease-in-out infinite}
+@keyframes ldpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#loader.done #ldpct{display:none}
 </style>
 </head>
 <body class="natal" data-screen="title">
+<div id="loader" aria-label="Carregando">
+  <canvas id="ldc"></canvas>
+  <div class="ldlogo"><b>BANANA</b><b>SURVIVORS</b></div>
+  <div class="ldbox"><div class="ldbar"><div id="ldfill"></div></div><div id="ldpct">0%</div><div id="ldtip"></div><div id="ldgo">TOQUE PARA JOGAR!</div></div>
+</div>
 <canvas id="cv" aria-label="Área de jogo"></canvas>
 
 <!-- TÍTULO -->
@@ -421,5 +442,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/minigames.js"></script>
 <script src="js/s2.js"></script>
 <script src="js/xmasshop.js"></script>
+<script src="js/loader.js"></script>
 </body>
 </html>
