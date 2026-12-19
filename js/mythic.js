@@ -1,0 +1,93 @@
+// BANANA SURVIVORS — 10 bananas míticas + a Banana Galáctica, e os 3 atributos (Força, Vida, Moedas)
+'use strict';
+
+RARITY.galactica = { name: 'Galáctica', color: '#3affe0' };
+
+CHARACTERS.push(
+  { id: 'm_fenix', name: 'Banana Fênix', rarity: 'mitica', body: '#ff8a1a', acc: 'phoenix', face: 'cool',
+    desc: 'Renasce das próprias cinzas. Suas asas de fogo queimam tudo por perto.',
+    stats: { regen: 1.0, area: 0.15 }, weapon: 'solar',
+    special: { name: 'Chamas Eternas', desc: 'Queimaduras 60% mais fortes, imune à lava e regenera 1 de vida/s.', fx: { burnMult: 0.6, lavaImmune: true } },
+    supreme: { id: 'rebirth', name: 'Renascer das Cinzas', desc: 'Cura toda a vida e solta três anéis de fogo gigantes.' },
+    unlock: { coins: 9000 } },
+  { id: 'm_kraken', name: 'Banana Kraken', rarity: 'mitica', body: '#8a5ad8', acc: 'kraken', face: 'evil',
+    desc: 'Veio das profundezas do oceano com oito tentáculos famintos.',
+    stats: { area: 0.2, armor: 2 }, weapon: 'venenosa',
+    special: { name: 'Tinta Abissal', desc: 'Projéteis ricocheteiam em mais 1 inimigo e +2 de armadura.', fx: { bounce: 1 } },
+    supreme: { id: 'tentacles', name: 'Abraço do Kraken', desc: 'Oito tentáculos giram ao seu redor esmagando tudo por 6s.' },
+    unlock: { coins: 9500 } },
+  { id: 'm_farao', name: 'Banana Faraó', rarity: 'mitica', body: '#ffd83a', acc: 'pharaoh', face: 'smug',
+    desc: 'Governou o Deserto do Ouro por mil anos. Adora tesouros.',
+    stats: { luck: 0.35 }, weapon: 'sismica',
+    special: { name: 'Tesouro da Pirâmide', desc: '+35% de sorte e +20% de experiência.', fx: { growth: 0.2 } },
+    supreme: { id: 'curse', name: 'Maldição da Pirâmide', desc: 'Pilares de areia caem nos inimigos e transformam os fracos em ouro.' },
+    unlock: { coins: 10000 } },
+  { id: 'm_unicornio', name: 'Banana Unicórnio', rarity: 'mitica', body: '#ffe0f4', acc: 'unicorn', face: 'happy',
+    desc: 'Galopa sobre arco-íris e espalha brilho por onde passa.',
+    stats: { luck: 0.4, speed: 0.15 }, weapon: 'dimensional',
+    special: { name: 'Brilho Mágico', desc: '15% de esquiva, +40% de sorte e +15% de velocidade.', fx: { dodge: 0.15 } },
+    supreme: { id: 'rainbow', name: 'Explosão Arco-Íris', desc: 'Dezenas de estrelas coloridas teleguiadas em todas as direções.' },
+    unlock: { coins: 10500 } },
+  { id: 'm_tita', name: 'Banana Titã', rarity: 'mitica', body: '#b8b8c8', acc: 'titan', face: 'angry',
+    desc: 'Feita de pedra das montanhas. Quase impossível de derrubar.',
+    stats: { armor: 5, speed: -0.1, area: 0.2 }, weapon: 'gigante',
+    special: { name: 'Pele de Pedra', desc: '+5 de armadura e +20% de área.', fx: {} },
+    supreme: { id: 'titanquake', name: 'Fúria do Titã', desc: 'Pisa no chão e abre crateras em anéis cada vez maiores.' },
+    unlock: { coins: 11000 } },
+  { id: 'm_ceifadora', name: 'Banana Ceifadora', rarity: 'mitica', body: '#6a6a7a', acc: 'reaper', face: 'ghost',
+    desc: 'Ninguém escapa da sua foice. Nem os chefões.',
+    stats: { crit: 0.2, speed: 0.1 }, weapon: 'lunar',
+    special: { name: 'Colheita de Almas', desc: 'Rouba 3% do dano como vida e +20% de crítico.', fx: { lifesteal: 0.03 } },
+    supreme: { id: 'reap', name: 'Colheita Final', desc: 'Elimina na hora os inimigos fracos da tela e fere muito os chefões.' },
+    unlock: { coins: 12000 } },
+  { id: 'm_arcanjo', name: 'Banana Arcanjo', rarity: 'mitica', body: '#fff6c8', acc: 'angel', face: 'happy',
+    desc: 'Guardiã celestial do pomar, com asas de luz pura.',
+    stats: { regen: 1.5, cooldown: 0.1 }, weapon: 'divina',
+    special: { name: 'Bênção Divina', desc: 'Regenera 1,5 de vida/s, 10% de esquiva e armas 10% mais rápidas.', fx: { dodge: 0.1 } },
+    supreme: { id: 'judgment', name: 'Juízo Celestial', desc: 'Raios de luz caem em todos os inimigos e você fica invencível por 4s.' },
+    unlock: { coins: 12500 } },
+  { id: 'm_trovao', name: 'Banana Trovão', rarity: 'mitica', body: '#ffe14a', acc: 'thunder', face: 'crazy',
+    desc: 'Carrega uma nuvem de tempestade particular em cima da cabeça.',
+    stats: { cooldown: 0.2, speed: 0.1 }, weapon: 'eletrica',
+    special: { name: 'Nuvem Carregada', desc: 'Armas 20% mais rápidas e 10% de chance de paralisar.', fx: { freezeChance: 0.1 } },
+    supreme: { id: 'thunder', name: 'Tempestade Mítica', desc: '80 raios caem sobre a horda em poucos segundos.' },
+    unlock: { coins: 13000 } },
+  { id: 'm_cristal', name: 'Banana Cristal', rarity: 'mitica', body: '#a8ecff', acc: 'crystalcrown', face: 'cool',
+    desc: 'Lapidada nas cavernas de diamante. Brilha e corta.',
+    stats: { area: 0.3, crit: 0.15 }, weapon: 'cristal',
+    special: { name: 'Lapidação Perfeita', desc: '+30% de área e +15% de crítico.', fx: {} },
+    supreme: { id: 'prism', name: 'Prisma Estilhaçado', desc: 'Três ondas de cristais que se partem em mais cristais.' },
+    unlock: { coins: 13500 } },
+  { id: 'm_lunar', name: 'Banana Lunar', rarity: 'mitica', body: '#4a4a9a', acc: 'moon', face: 'cool',
+    desc: 'Filha da lua cheia. Atravessa os inimigos como uma sombra.',
+    stats: { speed: 0.2, magnet: 0.4 }, weapon: 'gravitacional',
+    special: { name: 'Passo Lunar', desc: 'Atravessa inimigos, 15% de esquiva e +20% de velocidade.', fx: { phase: true, dodge: 0.15 } },
+    supreme: { id: 'moonfall', name: 'Queda da Lua', desc: 'A noite cai e meteoros lunares atingem a tela inteira.' },
+    unlock: { coins: 14000 } },
+  { id: 'm_galactica', name: 'Banana Galáctica', rarity: 'galactica', body: '#3a2a8a', acc: 'galaxy', face: 'cool',
+    desc: 'Nasceu no centro da galáxia. A banana mais poderosa que já existiu: o universo inteiro cabe nela.',
+    stats: { speed: 0.3, area: 0.5, cooldown: 0.35, amount: 3, luck: 0.6, armor: 6, regen: 4, crit: 0.3, magnet: 1.0, projSpeed: 0.4 },
+    weapon: 'suprema', extra: ['dimensional', 'gravitacional'],
+    special: { name: 'Poder do Universo', desc: 'Começa com 3 armas, +3 projéteis, 25% de esquiva, rouba vida, congela, atravessa inimigos, imune à lava e +50% de experiência.',
+      fx: { dodge: 0.25, lifesteal: 0.03, freezeChance: 0.15, growth: 0.5, burnMult: 1, phase: true, lavaImmune: true } },
+    supreme: { id: 'bigbang', name: 'Big Bang', desc: 'Reinicia o universo: destrói todos os inimigos comuns da tela e causa dano colossal nos chefões.' },
+    unlock: { coins: 40000 } },
+);
+
+// ---------- os 3 atributos de cada banana: Força (% de dano), Vida (vida máxima), Moedas (% de moedas) ----------
+const CHAR_ATTR = {
+  classica: [100, 100, 100], ninja: [105, 80, 100], rei: [110, 100, 125], pirata: [105, 105, 140], robo: [95, 120, 100],
+  congelada: [100, 105, 100], vulcanica: [115, 90, 100], sombria: [120, 95, 100], vampira: [110, 90, 100], dourada: [100, 100, 200],
+  espacial: [105, 100, 110], samurai: [115, 100, 100], bombeira: [100, 130, 100], arqueira: [110, 95, 105], fantasma: [105, 90, 110],
+  futebolista: [105, 105, 105], cientista: [105, 100, 115], dragao: [125, 130, 110], eletrica: [110, 95, 100], lendaria: [120, 125, 120],
+  xmas_noel: [110, 130, 130], xmas_rena: [105, 105, 110], xmas_duende: [110, 90, 115], xmas_boneco: [100, 140, 105],
+  m_fenix: [150, 150, 130], m_kraken: [145, 180, 120], m_farao: [135, 150, 180], m_unicornio: [140, 140, 150], m_tita: [160, 220, 110],
+  m_ceifadora: [175, 120, 120], m_arcanjo: [145, 170, 140], m_trovao: [165, 130, 125], m_cristal: [150, 140, 160], m_lunar: [155, 140, 135],
+  m_galactica: [320, 450, 300],
+};
+for (const c of CHARACTERS) {
+  const a = CHAR_ATTR[c.id] || [100, 100, 100];
+  c.attr = { forca: a[0], vida: a[1], moedas: a[2] };
+  c.stats.might = a[0] / 100 - 1; c.stats.hp = a[1] - 100; c.stats.greed = a[2] / 100 - 1;
+  for (const k of ['might', 'hp', 'greed']) if (!c.stats[k]) delete c.stats[k];
+}

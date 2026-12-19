@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Banana Survivors</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Banana">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#3a1870">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Banana Survivors is a top-down 2D cartoon roguelike survival game where you steer a banana hero while weapons fire automatically at hordes of purple monsters. Unlock 20 bananas and 30 banana weapons, evolve and fuse them, and fight mini-bosses and bosses across a tropical forest, a frozen kingdom and a volcano. Similar to the bullet-heaven / horde-survival genre, with permanent upgrades, achievements and daily missions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pur:#6b2fb3;--pur2:#3a1870;--pur3:#22104a;--yel:#ffd21f;--yel2:#ffb000;--ink:#fff;--out:#1a1024;--grn:#7dff4a;--red:#ff3a5a;--blue:#4fb3ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#170a2c;color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;display:block}
+h1,h2,h3,.lil{font-family:"Lilita One",Fredoka,sans-serif;font-weight:400;letter-spacing:.5px;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow:auto;touch-action:pan-y}
+.screen.on{display:flex}
+.btn{background:linear-gradient(#ffe14a,#ffb000);color:var(--out);border:4px solid var(--out);border-radius:16px;padding:10px 20px;font-family:"Lilita One",sans-serif;font-size:20px;box-shadow:0 5px 0 var(--out),inset 0 -4px 0 rgba(0,0,0,.15);transition:transform .08s;min-height:48px;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--out)}
+.btn:focus-visible,.card:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.pur{background:linear-gradient(#9a5ae8,#6b2fb3);color:#fff;text-shadow:0 2px 0 var(--out)}
+.btn.grn{background:linear-gradient(#a8ff7a,#4ac82a)}
+.btn.red{background:linear-gradient(#ff7a8a,#e02a4a);color:#fff;text-shadow:0 2px 0 var(--out)}
+.btn.sm{font-size:16px;padding:6px 14px;min-height:44px;border-width:3px;box-shadow:0 4px 0 var(--out)}
+.btn[disabled]{filter:grayscale(1) brightness(.7);cursor:not-allowed}
+.panel{background:linear-gradient(var(--pur2),var(--pur3));border:5px solid var(--out);outline:4px solid var(--pur);border-radius:22px;box-shadow:0 0 0 9px var(--out),0 12px 30px rgba(0,0,0,.5);padding:16px}
+.topbar{width:100%;max-width:1240px;display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.topbar h2{font-size:clamp(26px,5vw,40px);color:var(--yel);text-shadow:0 3px 0 var(--out),0 0 12px rgba(255,210,31,.3);-webkit-text-stroke:2px var(--out);paint-order:stroke fill;flex:1}
+.coins{display:flex;align-items:center;gap:6px;background:var(--out);border:3px solid var(--yel);border-radius:999px;padding:4px 14px 4px 6px;font-family:"Lilita One";font-size:20px;color:var(--yel)}
+.coins i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a0,#ffc61a 50%,#c88a0a);border:2px solid var(--out);display:inline-block}
+.back{width:48px;height:48px;border-radius:14px;padding:0;font-size:24px}
+/* título */
+#s-title{justify-content:space-between}
+.logo{margin-top:max(2vh,8px);text-align:center;background:linear-gradient(#4a2290,#2a1060);border:6px solid var(--out);outline:5px solid var(--yel2);border-radius:28px;padding:8px 30px 12px;box-shadow:0 0 0 11px var(--out),0 10px 40px rgba(0,0,0,.6);transform:rotate(-2deg);position:relative}
+.logo .l1{font-family:"Lilita One";font-size:clamp(40px,9vw,84px);line-height:1;color:#ffd21f;-webkit-text-stroke:5px var(--out);paint-order:stroke fill;text-shadow:0 6px 0 var(--out);display:block}
+.logo .l2{font-family:"Lilita One";font-size:clamp(34px,7.5vw,70px);line-height:1;color:#8aff4a;-webkit-text-stroke:5px var(--out);paint-order:stroke fill;text-shadow:0 6px 0 var(--out);display:block}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(560px,100%);margin-bottom:max(2vh,8px)}
+.menu .play{grid-column:1/3;font-size:32px;padding:14px}.menu .rankb{font-size:22px;background:linear-gradient(#a8ff7a,#4ac82a)}
+.corner{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:8px;align-items:center;z-index:5}
+.corner .btn{width:48px;padding:0}
+/* cartões */
+.grid{display:grid;gap:10px;width:100%}
+.card{background:linear-gradient(#4a2290,#2e1260);border:4px solid var(--out);border-radius:16px;padding:8px;position:relative;text-align:center;box-shadow:0 4px 0 var(--out);cursor:pointer}
+.card.sel{outline:4px solid var(--yel);box-shadow:0 0 18px rgba(255,210,31,.6),0 4px 0 var(--out)}
+.card.lock{filter:saturate(.25) brightness(.6)}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.card .nm{font-family:"Lilita One";font-size:14px;line-height:1.1;margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:2px solid var(--out);color:var(--out)}
+.lockic{position:absolute;top:6px;right:6px;background:var(--out);border-radius:8px;padding:0 6px;font-size:12px;color:var(--yel);font-weight:700}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;width:100%;max-width:1240px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.detail{order:-1}}
+.detail h3{font-size:28px;color:var(--yel);-webkit-text-stroke:1.5px var(--out);paint-order:stroke fill}
+.detail .por{width:150px;height:150px;float:right;margin:-6px -6px 4px 8px}
+.stat{display:flex;justify-content:space-between;border-bottom:2px dashed rgba(255,255,255,.12);padding:3px 0;font-size:15px}
+.box{background:rgba(0,0,0,.25);border:3px solid var(--out);border-radius:12px;padding:8px 10px;margin:8px 0}
+.box b{color:var(--yel);font-family:"Lilita One";font-weight:400}
+.muted{opacity:.75;font-size:14px}
+/* mundos */
+#mapc{width:100%;max-width:900px;aspect-ratio:2/1;border:5px solid var(--out);border-radius:20px;box-shadow:0 0 0 4px var(--pur),0 0 0 9px var(--out);display:block;cursor:pointer;touch-action:manipulation}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:3px solid var(--out);border-radius:12px;padding:6px 12px;background:#2e1260;font-weight:700;min-height:44px}
+.chip.on{background:var(--yel);color:var(--out)}
+.chip[disabled]{opacity:.4}
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;display:none;font-family:"Lilita One"}
+#hud.on{display:block}
+#xpbar{position:absolute;top:0;left:0;right:0;height:16px;background:var(--out);border-bottom:3px solid var(--out)}
+#xpfill{height:100%;width:0;background:linear-gradient(#7fe8ff,#2a8aff);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+#lvl{position:absolute;top:3px;left:50%;transform:translateX(-50%);font-size:14px;line-height:12px;text-shadow:0 2px 0 var(--out)}
+.hudtop{position:absolute;top:calc(22px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hp{width:min(240px,40vw)}
+.hpbar{height:22px;background:var(--out);border:3px solid var(--out);border-radius:10px;overflow:hidden;position:relative}
+.hpfill{height:100%;background:linear-gradient(#ff8a9a,#e01a3a);transition:width .15s}
+.hptxt{position:absolute;inset:0;text-align:center;font-size:14px;line-height:17px;text-shadow:0 2px 0 var(--out)}
+.shieldp{height:6px;margin-top:3px;background:var(--out);border-radius:4px;overflow:hidden;display:none}.shieldp div{height:100%;background:#7fc8ff}
+#timer{font-size:clamp(26px,5vw,38px);color:#fff;-webkit-text-stroke:3px var(--out);paint-order:stroke fill;text-align:center;line-height:1}
+.hstats{display:flex;gap:8px;font-size:17px;text-shadow:0 2px 0 var(--out);justify-content:flex-end;flex-wrap:wrap}
+.hstats span{background:rgba(26,16,36,.7);border-radius:10px;padding:2px 10px;border:2px solid var(--out)}
+#pausebtn{pointer-events:auto;width:48px;height:48px;padding:0;font-size:22px}
+#bossbar{position:absolute;top:calc(84px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(620px,92vw);display:none;text-align:center}
+#bossbar .nm{font-size:20px;color:#ff8a9a;-webkit-text-stroke:2px var(--out);paint-order:stroke fill}
+#bossbar .bar{height:22px;background:var(--out);border:4px solid var(--out);border-radius:12px;overflow:hidden;outline:3px solid var(--pur)}
+#bossbar .fill{height:100%;background:linear-gradient(#ff5a7a,#b0103a);transition:width .1s}
+#wrow{position:absolute;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100vw - 120px)}
+.wi{width:40px;height:40px;border-radius:10px;background:rgba(34,16,74,.85);border:3px solid var(--out);position:relative}
+.wi img{width:100%;height:100%}
+.wi b{position:absolute;bottom:-4px;right:-4px;background:var(--yel);color:var(--out);border:2px solid var(--out);border-radius:8px;font-size:11px;line-height:13px;padding:0 3px;font-weight:400}
+.wi.evo{border-color:var(--yel);box-shadow:0 0 10px var(--yel)}
+.wi.pas{width:30px;height:30px;border-radius:50%}
+#supbtn{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;border:5px solid var(--out);pointer-events:auto;padding:0;background:conic-gradient(var(--yel) var(--p,0%),#3a1870 0);box-shadow:0 5px 0 var(--out);display:flex;align-items:center;justify-content:center}
+#supbtn div{width:60px;height:60px;border-radius:50%;background:#22104a;border:3px solid var(--out);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff;text-align:center}
+#supbtn.ready{animation:pulse .6s infinite alternate}#supbtn.ready div{background:#ff6bff;color:#fff}
+@keyframes pulse{to{transform:scale(1.08);box-shadow:0 0 30px var(--yel),0 5px 0 var(--out)}}
+/* modais */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(15,5,35,.72);padding:12px;z-index:10;overflow:auto}
+.modal.on{display:flex}
+.modal .panel{width:min(880px,100%);max-height:100%;overflow:auto;text-align:center}
+.mtitle{font-size:clamp(32px,6vw,52px);color:var(--yel);-webkit-text-stroke:3px var(--out);paint-order:stroke fill;text-shadow:0 5px 0 var(--out);margin-bottom:10px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:10px 0}
+.choice{background:linear-gradient(#5a2aa8,#2e1260);border:4px solid var(--out);border-radius:18px;padding:12px;box-shadow:0 5px 0 var(--out);text-align:center;transition:transform .1s;animation:pop .3s backwards}
+.choice:hover{transform:translateY(-4px)}
+.choice.gold{background:linear-gradient(#ffe14a,#ff9a00);color:var(--out)}
+.choice img{width:72px;height:72px}
+.choice h3{font-size:20px;line-height:1.1;margin:4px 0}
+.choice p{font-size:14px;margin:6px 0 0}
+.choice .tag{background:var(--yel)}.choice.gold .tag{background:#fff}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.reslist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;text-align:left;margin:12px 0}
+.reslist div{background:rgba(0,0,0,.3);border:3px solid var(--out);border-radius:12px;padding:6px 10px}
+.reslist b{display:block;font-family:"Lilita One";font-size:24px;font-weight:400;color:var(--yel)}
+/* banners e toasts */
+#banner{position:fixed;top:28%;left:0;right:0;text-align:center;pointer-events:none;z-index:8;display:none}
+#banner h2{font-size:clamp(34px,7vw,64px);-webkit-text-stroke:4px var(--out);paint-order:stroke fill;text-shadow:0 6px 0 var(--out)}
+#banner p{font-family:"Lilita One";font-size:clamp(16px,3vw,24px);margin:4px 0 0;-webkit-text-stroke:2px var(--out);paint-order:stroke fill}
+#banner.show{display:block;animation:bann 2.2s forwards}
+@keyframes bann{0%{transform:scale(2.2);opacity:0}12%{transform:scale(1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+#bossintro{position:fixed;left:0;right:0;top:40%;height:120px;background:linear-gradient(90deg,transparent,#5a0a2a 15%,#5a0a2a 85%,transparent);border-top:5px solid var(--out);border-bottom:5px solid var(--out);z-index:9;display:none;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+#bossintro.show{display:flex;animation:bint 2.8s forwards}
+#bossintro small{font-family:"Lilita One";font-size:20px;color:var(--yel);-webkit-text-stroke:2px var(--out);paint-order:stroke fill}
+#bossintro h2{font-size:clamp(30px,6vw,56px);color:#fff;-webkit-text-stroke:4px var(--out);paint-order:stroke fill}
+@keyframes bint{0%{transform:scaleY(0)}10%{transform:scaleY(1)}85%{opacity:1}100%{opacity:0}}
+#toasts{position:fixed;top:calc(70px + env(safe-area-inset-top));right:10px;z-index:20;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast{background:linear-gradient(#5a2aa8,#2e1260);border:4px solid var(--out);outline:3px solid var(--yel);border-radius:14px;padding:6px 12px;animation:toast 3.6s forwards;max-width:280px}
+.toast b{font-family:"Lilita One";font-weight:400;color:var(--yel);display:block}
+@keyframes toast{0%{transform:translateX(120%)}10%,85%{transform:none;opacity:1}100%{opacity:0}}
+/* revelação de desbloqueio */
+#unlock .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,210,31,.25) 0 10deg,transparent 10deg 20deg);animation:spin 8s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#unlock .panel{position:relative;overflow:hidden;width:min(420px,100%)}
+#unlock img{width:200px;height:200px;animation:pop .6s;position:relative}
+.list{display:flex;flex-direction:column;gap:8px;width:100%}
+.ach{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.25);border:3px solid var(--out);border-radius:14px;padding:8px 12px}
+.ach.done{background:linear-gradient(90deg,rgba(255,210,31,.25),rgba(0,0,0,.2))}
+.ach .ic{width:40px;height:40px;flex:none;border-radius:50%;border:3px solid var(--out);background:#2e1260;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";color:var(--yel)}
+.ach.done .ic{background:var(--yel);color:var(--out)}
+.ach .t{flex:1}.ach .t b{font-family:"Lilita One";font-weight:400;font-size:17px}
+.prog{height:10px;background:var(--out);border-radius:6px;overflow:hidden;margin-top:4px}.prog div{height:100%;background:var(--grn)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:3px solid var(--out);border-radius:12px;padding:6px 14px;background:#2e1260;font-family:"Lilita One";font-size:17px;min-height:44px}
+.tab.on{background:var(--yel);color:var(--out)}
+.pips{display:flex;gap:3px;justify-content:center;margin:4px 0}.pips i{width:14px;height:10px;border-radius:4px;background:var(--out);border:2px solid var(--out)}.pips i.on{background:var(--grn)}
+.wrap{width:100%;max-width:1240px}
+.hint{position:fixed;bottom:calc(110px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-family:"Lilita One";font-size:18px;text-shadow:0 2px 0 var(--out);pointer-events:none;opacity:.85;display:none}
+@media(max-width:600px){.menu .btn{font-size:15px;padding:8px 4px}.menu .play{font-size:28px}.logo{margin-top:58px}.topbar h2{font-size:26px}}
+@media(max-width:600px){.topbar{flex-wrap:nowrap;padding-right:168px;box-sizing:border-box}.topbar h2{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;-webkit-text-stroke:1.5px var(--out)}#s-xmas .topbar{padding-right:168px}#s-xmas .topbar h2{font-size:19px}}
+@media(max-width:360px){.topbar{padding-right:150px}.topbar h2{font-size:18px}}
+#nick{flex:1;font:16px Fredoka,sans-serif;padding:10px 12px;border:3px solid var(--out);border-radius:12px;background:#170a2c;color:#fff;min-height:44px;user-select:text;-webkit-user-select:text}
+#nick:focus-visible{outline:3px solid var(--yel)}
+.rk{display:grid;grid-template-columns:44px 48px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(0,0,0,.25);border:3px solid var(--out);border-radius:14px;padding:6px 12px}
+.rk.me{outline:3px solid var(--yel)}.rk .pos{font-family:"Lilita One";font-size:24px;text-align:center;color:var(--yel)}
+.rk.p1 .pos{color:#ffd21f}.rk.p2 .pos{color:#d8e0f0}.rk.p3 .pos{color:#e8a060}
+.rk img{width:48px;height:48px}.rk .sc{font-family:"Lilita One";font-size:22px;color:var(--yel);text-align:right}
+.rk .nm{font-family:"Lilita One";font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+.cloudbox{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:4}
+.cloudbox .btn{font-size:24px;padding:10px 22px;box-shadow:0 0 0 4px rgba(125,255,74,.25),0 6px 0 var(--out)}
+.cloudbox small{background:rgba(26,16,36,.85);border:2px solid var(--out);border-radius:10px;padding:3px 8px;font-size:13px;max-width:240px;text-align:right}
+.menu .s2b{grid-column:1/3;font-size:22px;background:linear-gradient(#ff9a5a,#e0402a);color:#fff}
+.menu .s2b.locked{filter:grayscale(.7);opacity:.85}
+.s2head{display:flex;gap:16px;align-items:center;margin-bottom:14px}.s2head img{width:110px;height:110px;flex:none}
+.s2grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.s2w{border:4px solid var(--out);border-radius:18px;padding:12px;color:#fff;position:relative;overflow:hidden}
+.s2w h3{font-size:24px;text-shadow:0 2px 0 var(--out)}.s2w p{font-size:14px;margin:4px 0 8px}
+.s2w .stars{font-size:22px;letter-spacing:2px;color:var(--yel);text-shadow:0 2px 0 var(--out)}
+.s2w .row{gap:8px}.s2w .btn{flex:1;font-size:16px;padding:8px 6px}
+.s2w.lock{filter:grayscale(.85) brightness(.7)}.s2w .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:22px;background:rgba(10,5,20,.45)}
+#s2hud{position:fixed;inset:0;pointer-events:none;display:none;z-index:3}#s2hud.on{display:block}
+.s2top{display:flex;justify-content:space-between;align-items:flex-start;padding:max(10px,env(safe-area-inset-top)) 12px 0}
+#s2hearts{display:flex;gap:2px}#s2hearts img{width:30px;height:30px}
+#s2wave{font-family:"Lilita One";font-size:24px;color:#fff;text-shadow:0 3px 0 var(--out);text-align:center}
+#s2pause{pointer-events:auto;width:48px}
+#s2gun{position:absolute;left:12px;bottom:max(12px,env(safe-area-inset-bottom));font-family:"Lilita One";font-size:20px;background:rgba(26,16,36,.85);border:3px solid var(--out);border-radius:14px;padding:6px 12px;display:flex;gap:8px;align-items:center}
+#s2gun img{width:44px;height:44px}
+#s2boss{position:absolute;left:50%;transform:translateX(-50%);top:84px;width:min(520px,80vw);display:none}#s2boss.on{display:block}
+#s2boss .nm{font-family:"Lilita One";text-align:center;font-size:20px;text-shadow:0 2px 0 var(--out)}
+#s2boss .bar{height:16px;border:3px solid var(--out);border-radius:10px;background:#2a1a3a;overflow:hidden}#s2boss .fill{height:100%;background:linear-gradient(#ff6a6a,#c0203a)}
+#s2dash{position:absolute;right:16px;bottom:max(120px,calc(env(safe-area-inset-bottom) + 120px));width:84px;height:84px;border-radius:50%;border:4px solid var(--out);background:#4fb3ff;color:#fff;font:15px "Lilita One";pointer-events:auto;display:none}
+body.touch #s2dash{display:block}
+@media(max-width:600px){.s2head{flex-direction:column;text-align:center;gap:6px}.s2head img{width:80px;height:80px}#s2hearts img{width:22px;height:22px}#s2hearts{flex-wrap:wrap;max-width:130px}#s2wave{font-size:17px}#s2wave span{font-size:14px!important}#s2boss{top:70px}}
+/* ===== LOJINHA DE NATAL ===== */
+.menu .xmasb,.xmasb{background:linear-gradient(#ff5a6a,#c8102e);color:#fff;position:relative;overflow:visible}
+#s-xmas{background:linear-gradient(#0b1a3a 0%,#123a5a 45%,#1b5a3a 100%);overflow-x:hidden}
+.xsky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 10%,rgba(255,255,220,.25),transparent 30%),radial-gradient(circle at 15% 20%,rgba(120,200,255,.15),transparent 40%);z-index:0}
+.xsnow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.xsnow i{position:absolute;top:-20px;background:#fff;border-radius:50%;opacity:.85;animation:xfall linear infinite}
+@keyframes xfall{to{transform:translate(var(--dx),110vh)}}
+.xlights{position:fixed;top:0;left:0;right:0;height:34px;pointer-events:none;z-index:2;display:flex;justify-content:space-around;border-top:3px solid #1e4a2a}
+.xlights b{width:13px;height:19px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;border:2px solid var(--out);margin-top:var(--y);animation:xblink 1.4s infinite;animation-delay:var(--d);position:relative}
+.xlights b::before{content:"";position:absolute;top:-6px;left:2px;width:6px;height:5px;background:#3a3a4a;border-radius:2px}
+@keyframes xblink{0%,100%{filter:brightness(1.2);box-shadow:0 0 14px 3px currentColor}50%{filter:brightness(.45);box-shadow:none}}
+#s-xmas .topbar,#s-xmas .xwrap{position:relative;z-index:1}
+#s-xmas .topbar{margin-top:14px}
+.xtitle{color:#fff!important;text-shadow:0 3px 0 var(--out),0 0 18px rgba(255,80,80,.6)!important}
+.xwrap{max-width:1240px}
+.xhead{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#c8102e,#8a0a20);border:4px solid var(--out);border-radius:20px;padding:10px 16px;margin-bottom:12px;box-shadow:0 5px 0 var(--out);position:relative;overflow:hidden;flex-wrap:wrap}
+.xhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 18px,#e8243a 18px 36px);border-top:3px solid var(--out)}
+.xhead img{width:92px;height:92px;flex:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+.xhtxt{flex:1;min-width:180px}.xhtxt h3{font-size:26px;color:#ffd21f;text-shadow:0 2px 0 var(--out)}.xhtxt p{margin:2px 0 8px;font-size:16px}
+.xtabs{display:flex;gap:8px;flex-wrap:wrap}
+.xtabs button{font:18px "Lilita One";padding:8px 16px;border:3px solid var(--out);border-radius:14px;background:#2a6a3a;color:#fff;cursor:pointer;box-shadow:0 3px 0 var(--out)}
+.xtabs button.on{background:#ffd21f;color:var(--out)}
+.xcats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.xcats button{font:15px Fredoka;font-weight:600;padding:6px 12px;border:3px solid var(--out);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.xcats button.on{background:#fff;color:#c8102e}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;padding-top:10px}
+.gift{position:relative;border:4px solid var(--out);border-radius:14px;padding:14px 6px 8px;cursor:pointer;text-align:center;box-shadow:0 5px 0 var(--out);transition:transform .12s;color:#fff;font:inherit;
+  background:linear-gradient(90deg,transparent calc(50% - 8px),#ffd21f calc(50% - 8px),#ffd21f calc(50% + 8px),transparent calc(50% + 8px)),var(--gc)}
+.gift:hover,.gift:focus-visible{transform:translateY(-4px) rotate(-1deg)}
+.gift.sel{outline:4px solid #fff;outline-offset:2px}
+.gift::before,.gift::after{content:"";position:absolute;top:-14px;width:30px;height:20px;background:#ffd21f;border:3px solid var(--out);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.gift::before{left:calc(50% - 30px);transform:rotate(-25deg)}.gift::after{left:calc(50%);transform:rotate(25deg)}
+.gift .ic{width:84px;height:84px;margin:4px auto 6px;background:radial-gradient(circle,#fff 0 58%,rgba(255,255,255,.55) 60%,transparent 62%);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;border:3px solid var(--out)}
+.gift .ic img{width:70px;height:70px}
+.gift .nm{background:#fff8ec;color:var(--out);font:14px "Lilita One";border:3px solid var(--out);border-radius:8px;padding:3px 4px;position:relative;z-index:1;min-height:38px;display:flex;align-items:center;justify-content:center;line-height:1.05}
+.gift .pr{margin-top:6px;display:inline-flex;align-items:center;gap:4px;background:var(--out);color:#ffd21f;border-radius:999px;padding:2px 10px 2px 4px;font:15px "Lilita One";position:relative;z-index:1}
+.gift .pr i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a0,#ffc61a 50%,#c88a0a);display:inline-block}
+.gift .pr.no{color:#ff8a9a}
+.gift.own{filter:saturate(.75)}.gift.own .pr{background:#2aa84a;color:#fff;padding:2px 10px}
+.gift .rib{position:absolute;top:8px;right:-8px;background:#ffd21f;color:var(--out);font:12px "Lilita One";padding:2px 8px;border:2px solid var(--out);border-radius:6px;transform:rotate(8deg);z-index:2}
+.xdetail{border-color:var(--out)!important;background:linear-gradient(#fff8ec,#ffe9cc)!important;color:var(--out)}
+.xdetail h3{color:#c8102e;font-size:28px}.xdetail p{color:#3a2a3a}.xdetail .muted{color:#6a5a6a}
+.xdetail .por{width:130px;height:130px;margin:0 auto 6px;display:block;background:radial-gradient(circle,#fff 0 60%,transparent 62%);border-radius:50%}
+.xdetail .box{background:#fff;border-color:var(--out);color:var(--out)}
+.xdetail .xcat{display:inline-block;background:#2aa84a;color:#fff;font:14px "Lilita One";padding:3px 10px;border-radius:8px;border:2px solid var(--out)}
+.xdetail .stat{background:#fff;color:var(--out)}
+#xfx{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+#xfx i{position:absolute;width:10px;height:14px;border:2px solid var(--out);border-radius:3px;animation:xconf 1.3s ease-out forwards}
+@keyframes xconf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),var(--dy)) rotate(720deg);opacity:0}}
+@media(max-width:600px){#s-xmas .topbar{padding-right:150px}#s-xmas .topbar h2{font-size:24px}.xtabs button{font-size:15px;padding:6px 10px}.gift .ic{width:70px;height:70px}.gift .ic img{width:58px;height:58px}.xgrid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px}.xhead img{width:64px;height:64px}.xhtxt h3{font-size:21px}.menu .xmasb{font-size:15px}}
+/* ===== TEMA DE NATAL (neve nos botões e no menu) ===== */
+body.natal .btn{position:relative;overflow:visible}
+body.natal .btn::before{content:"";position:absolute;left:-5px;right:-5px;top:-11px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23eef8ff'/%3E%3Cstop offset='1' stop-color='%23b9dcff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 9C3 3 6 2 12 2L88 2C94 2 97 3 97 9C97 12 93 12 91 11C88 10 86 13 84 13C82 13 82 18 79 18C76 18 77 12 74 12C68 12 64 11 60 12C57 12 58 16 55 16C52 16 53 11 49 11C42 11 36 13 30 12C26 12 25 17 22 17C19 17 19 12 16 12C11 12 8 13 6 12C3 11 3 11 3 9Z' fill='url(%23g)' stroke='%231a1024' stroke-width='2.6' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M10 5L40 5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke' opacity='.9'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 0 rgba(26,16,36,.25))}
+body.natal .btn.sm::before{top:-9px;height:18px;left:-4px;right:-4px}
+body.natal .btn.back::before{left:-4px;right:-4px;top:-9px;height:18px}
+body.natal .btn::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;top:-4px;right:18%;box-shadow:-26px 2px 0 -1px #fff,-60px 0 0 0 #fff;opacity:.95;pointer-events:none;z-index:2;animation:sparkle 2.4s infinite}
+@keyframes sparkle{0%,100%{opacity:.95}50%{opacity:.35}}
+body.natal .btn[disabled]::before{filter:grayscale(0) brightness(1.3)}
+body.natal .menu{gap:16px 10px;padding-top:8px}
+body.natal .menu .btn.pur{background:linear-gradient(#a86af0 0%,#7a3ac8 55%,#5a2a9a 100%)}
+body.natal .menu .play{background:linear-gradient(#fff07a 0%,#ffd21f 45%,#ff9a00 100%)}
+body.natal .logo{position:relative;overflow:visible}
+body.natal .logo::before{content:"";position:absolute;left:-14px;right:-14px;top:-20px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23eef8ff'/%3E%3Cstop offset='1' stop-color='%23b9dcff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 9C3 3 6 2 12 2L88 2C94 2 97 3 97 9C97 12 93 12 91 11C88 10 86 13 84 13C82 13 82 18 79 18C76 18 77 12 74 12C68 12 64 11 60 12C57 12 58 16 55 16C52 16 53 11 49 11C42 11 36 13 30 12C26 12 25 17 22 17C19 17 19 12 16 12C11 12 8 13 6 12C3 11 3 11 3 9Z' fill='url(%23g)' stroke='%231a1024' stroke-width='2.6' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M10 5L40 5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke' opacity='.9'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+body.natal .logo::after{content:"";position:absolute;right:-34px;top:-46px;width:96px;height:96px;transform:rotate(18deg);pointer-events:none;background:var(--hat) center/contain no-repeat;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+body.natal .panel{position:relative}
+body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.22)}
+#tlights{display:none}body.natal[data-screen="title"] #tlights{display:flex}
+/* atributos */
+.attrs{display:grid;gap:6px;margin:8px 0;background:rgba(0,0,0,.25);border:3px solid var(--out);border-radius:14px;padding:8px 10px}
+.attr{display:grid;grid-template-columns:26px 62px 1fr 64px;align-items:center;gap:6px}
+.attr img{width:26px;height:26px}.attr span{font-family:"Lilita One";font-size:16px}.attr b{font-family:"Lilita One";font-size:17px;text-align:right;white-space:nowrap}
+.attr .ab{height:14px;border:3px solid var(--out);border-radius:8px;background:#1a1024;overflow:hidden}.attr .ab div{height:100%;border-radius:4px}
+.attrs.gal .ab div{background:linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0)!important;background-size:200% 100%!important;animation:galx 2s linear infinite}
+.mattr{display:grid;gap:2px;margin-top:4px}.mattr i{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--c) var(--w),rgba(0,0,0,.45) var(--w))}
+.mattr i.gal{background:linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a)}
+@keyframes galx{to{background-position:-200% 0}}
+.card.galcard{border-color:transparent!important;background:linear-gradient(#2a1a6a,#120a3a) padding-box,linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0,#ff6bff) border-box;background-size:100% 100%,300% 100%;animation:galx 3s linear infinite}
+.tag.galtag{background:linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0)!important;background-size:200% 100%!important;animation:galx 2s linear infinite;color:var(--out)}
+@media(max-width:600px){#s-xmas .topbar{padding-right:178px!important}#s-xmas .topbar h2{font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
+@media(max-width:600px){.nm{display:none}}
+</style>
+</head>
+<body class="natal" data-screen="title">
+<canvas id="cv" aria-label="Área de jogo"></canvas>
+
+<!-- TÍTULO -->
+<section class="screen on" id="s-title">
+  <div class="xlights" id="tlights" aria-hidden="true"></div>
+  <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span></div>
+  <div class="menu">
+    <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
+    <button class="btn rankb" data-go="rank">Ranking</button>
+      <button class="btn s2b" id="s2btn">🔒 Temporada 2</button>
+    <button class="btn pur" data-go="chars">Personagens</button>
+    <button class="btn pur" data-go="worlds">Mundos</button>
+    <button class="btn pur" data-go="weapons">Lançamentos</button>
+    <button class="btn pur" data-go="upgrades">Melhorias</button>
+    <button class="btn pur" data-go="collection">Coleção</button>
+    <button class="btn pur" data-go="ach">Conquistas</button>
+    <button class="btn xmasb" data-go="xmas" data-mode="1">🎄 Natal</button>
+  </div>
+</section>
+<div class="corner" id="corner"><div class="coins"><i></i><span id="coinv">0</span></div><button class="btn sm pur" id="sndbtn" aria-label="Som">♪</button></div>
+
+<!-- PERSONAGENS -->
+<section class="screen" id="s-chars">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Bananas</h2></div>
+  <div class="split">
+    <div class="grid" id="chargrid" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div>
+    <div class="panel detail" id="chardetail"></div>
+  </div>
+</section>
+
+<!-- MUNDOS -->
+<section class="screen" id="s-worlds">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Mundos</h2></div>
+  <div class="split">
+    <div><canvas id="mapc" width="900" height="450" aria-label="Mapa dos mundos"></canvas></div>
+    <div class="panel detail" id="worlddetail"></div>
+  </div>
+</section>
+
+<!-- LANÇAMENTOS -->
+<section class="screen" id="s-weapons">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Lançamentos</h2></div>
+  <div class="split">
+    <div class="grid" id="wgrid" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div>
+    <div class="panel detail" id="wdetail"></div>
+  </div>
+</section>
+
+<!-- MELHORIAS -->
+<section class="screen" id="s-upgrades">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Melhorias</h2></div>
+  <div class="wrap grid" id="ugrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div>
+</section>
+
+<!-- COLEÇÃO -->
+<section class="screen" id="s-collection">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Coleção</h2></div>
+  <div class="wrap"><div class="tabs" id="ctabs"></div><div id="cbody"></div></div>
+</section>
+
+<!-- CONQUISTAS -->
+<section class="screen" id="s-ach">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Conquistas</h2></div>
+  <div class="wrap"><div class="tabs" id="atabs"></div><div id="abody" class="list"></div></div>
+</section>
+
+<!-- RANKING -->
+<section class="screen" id="s-rank">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Ranking</h2></div>
+  <div class="wrap" style="max-width:820px">
+    <div class="panel" style="margin-bottom:14px"><label for="nick" class="lil" style="color:var(--yel);font-size:18px">Seu apelido no ranking</label>
+      <div class="row" style="margin-top:6px"><input id="nick" maxlength="16" placeholder="Ex.: Rei da Casca" autocomplete="off"><button class="btn sm grn" id="nicksave">Salvar</button></div>
+      <p class="muted" id="rankinfo" style="margin:6px 0 0"></p></div>
+    <div class="tabs" id="rtabs"></div>
+    <div id="rbody" class="list"></div>
+    <div style="height:90px"></div>
+  </div>
+  <div class="cloudbox"><small id="cloudinfo">Conta não salva na nuvem</small><button class="btn grn" id="cloudsave">💾 Salvar</button></div>
+</section>
+
+<!-- LOJINHA DE NATAL -->
+<section class="screen" id="s-xmas">
+  <div class="xsky"></div><div class="xsnow" id="xsnow" aria-hidden="true"></div><div class="xlights" id="xlights" aria-hidden="true"></div>
+  <div class="topbar"><button class="btn back pur" id="xback" aria-label="Voltar">‹</button><h2 class="xtitle">Lojinha de Natal</h2></div>
+  <div class="wrap xwrap">
+    <div class="xhead"><img id="xmascot" alt=""><div class="xhtxt"><h3 id="xhtitle"></h3><p id="xcount"></p></div><div class="xtabs" id="xtabs"></div></div>
+    <div class="xcats" id="xcats"></div>
+    <div class="split"><div class="xgrid" id="xgrid"></div><div class="panel detail xdetail" id="xdetail"></div></div>
+  </div>
+  <div id="xfx" aria-hidden="true"></div>
+</section>
+
+<!-- TEMPORADA 2 -->
+<section class="screen" id="s-s2">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Temporada 2</h2></div>
+  <div class="wrap" style="max-width:980px">
+    <div class="panel s2head"><img id="s2hero" alt=""><div><h3 style="color:var(--yel);font-size:28px">Banana dos Tiros</h3><p>Nova mecânica! Agora <b>você mira e atira</b>. Vença as 5 ondas de cada mundo (a última tem um chefão) e depois encare o minigame do mundo. Cada mundo vencido libera o próximo.</p><p class="muted" id="s2ctrl"></p><button class="btn xmasb" data-go="xmas" data-mode="2" style="margin-top:6px;font-size:18px;padding:8px 16px">🎄 Lojinha de Natal da Temporada 2</button></div></div>
+    <div class="s2grid" id="s2grid"></div>
+  </div>
+</section>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="xpbar"><div id="xpfill"></div><div id="lvl">NV 1</div></div>
+  <div class="hudtop">
+    <div class="hp"><div class="hpbar"><div class="hpfill" id="hpfill"></div><div class="hptxt" id="hptxt"></div></div><div class="shieldp" id="shieldp"><div></div></div></div>
+    <div id="timer">00:00</div>
+    <div style="display:flex;gap:8px;align-items:flex-start"><div class="hstats"><span id="hkills">0</span><span id="hcoins" style="color:var(--yel)">0</span></div><button class="btn sm pur" id="pausebtn" aria-label="Pausar">II</button></div>
+  </div>
+  <div id="bossbar"><div class="nm" id="bossname"></div><div class="bar"><div class="fill" id="bossfill"></div></div></div>
+  <div id="wrow"></div>
+  <button id="supbtn" aria-label="Poder supremo"><div id="suptxt">0%</div></button>
+</div>
+<div class="hint" id="hint"></div>
+
+<!-- MODAIS -->
+<div class="modal" id="m-level"><div class="panel"><h2 class="mtitle">SUBIU DE NÍVEL!</h2><div class="choices" id="lchoices"></div><div class="row" style="justify-content:center"><button class="btn sm pur" id="reroll">Trocar (0)</button><button class="btn sm pur" id="skip">Pular</button></div></div></div>
+<div class="modal" id="m-chest"><div class="panel"><h2 class="mtitle">BAÚ!</h2><div class="choices" id="chestlist"></div><button class="btn grn" id="chestok">Pegar tudo</button></div></div>
+<div class="modal" id="m-pause"><div class="panel"><h2 class="mtitle">PAUSA</h2><div id="pinfo"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn grn" id="resume">Continuar</button><button class="btn pur" id="psnd">Som</button><button class="btn red" id="quit">Encerrar partida</button></div></div></div>
+<div class="modal" id="m-victory"><div class="panel"><h2 class="mtitle">MUNDO CONCLUÍDO!</h2><p id="vtext"></p><div class="row" style="justify-content:center"><button class="btn grn" id="vexit">Coletar recompensas</button><button class="btn pur" id="vinf">Modo Infinito</button></div><p class="muted">No Modo Infinito as hordas não param e um chefão secreto aparece.</p><button class="btn red" id="vfinal" style="display:none;margin-top:8px;font-size:22px">🏁 DESAFIO FINAL</button><p class="muted" id="vfinaltxt" style="display:none">Uma pista de 5 minutos: junte 5.000 moedas e fuja das bombas para zerar o jogo!</p></div></div>
+<div class="modal" id="m-result"><div class="panel"><h2 class="mtitle" id="rtitle"></h2><div class="reslist" id="rlist"></div><div id="rextra"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn grn" id="again">Jogar de novo</button><button class="btn pur" id="tomenu">Menu</button></div></div></div>
+<div class="modal" id="unlock"><div class="panel"><div class="rays"></div><h2 class="mtitle" style="position:relative">NOVA BANANA!</h2><img id="unimg" alt=""><div id="unbonus" class="box" style="position:relative;display:none;align-items:center;gap:10px;justify-content:center;background:rgba(125,255,74,.18);border-color:var(--grn)"><img id="unbimg" alt="" style="width:48px;height:48px;animation:none"><b id="unbtxt" style="color:var(--grn)"></b></div><h3 id="unname" style="position:relative;font-size:28px;color:var(--yel)"></h3><p id="undesc" style="position:relative"></p><button class="btn grn" id="unok" style="position:relative">Incrível!</button></div></div>
+<div class="modal" id="m-msg"><div class="panel" style="width:min(520px,100%)"><h2 class="mtitle" id="msgt"></h2><div id="msgb"></div><div class="row" id="msgbtns" style="justify-content:center;margin-top:10px"></div></div></div>
+<div class="modal" id="m-perk"><div class="panel"><h2 class="mtitle" id="perkt">ONDA CONCLUÍDA!</h2><p id="perks">Escolha uma melhoria</p><div class="choices" id="perklist"></div></div></div>
+<button class="btn sm pur" id="mgpause" aria-label="Pausar" style="display:none;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:6;width:48px">II</button>
+<div id="s2hud"><div class="s2top"><div id="s2hearts"></div><div id="s2wave"></div><div style="display:flex;gap:8px"><span id="s2coins" class="lil" style="color:var(--yel);font-size:22px">0</span><button class="btn sm pur" id="s2pause" aria-label="Pausar">II</button></div></div><div id="s2gun"></div><div id="s2boss"><div class="nm" id="s2bname"></div><div class="bar"><div class="fill" id="s2bfill"></div></div></div><button id="s2dash" aria-label="Esquivar">ESQUIVA</button></div>
+<div class="modal" id="m-confirm"><div class="panel" style="width:min(420px,100%)"><h3 id="cftext" style="font-size:24px;margin-bottom:12px"></h3><div class="row" style="justify-content:center"><button class="btn grn" id="cfyes">Sim</button><button class="btn pur" id="cfno">Não</button></div></div></div>
+
+<div id="banner"><h2 id="btitle"></h2><p id="bsub"></p></div>
+<div id="bossintro"><small id="bitag">CHEFÃO</small><h2 id="biname"></h2></div>
+<div id="toasts"></div>
+
+<script>
+// instala o modo offline quando o jogo está hospedado num site próprio (não roda dentro do Claude)
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+</script>
+<script src="js/data.js"></script>
+<script src="js/xmas.js"></script>
+<script src="js/novos.js"></script>
+<script src="js/mythic.js"></script>
+<script src="js/cosmos.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/towers.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/rank.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/s2.js"></script>
+<script src="js/xmasshop.js"></script>
+</body>
+</html>
