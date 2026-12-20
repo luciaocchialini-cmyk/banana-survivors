@@ -383,6 +383,52 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 #fort .fdots i.on{background:var(--yel);width:34px;border-radius:10px}
 #fort .fswipe{position:absolute;bottom:10px;left:0;right:0;font-size:13px;opacity:.75;pointer-events:none;animation:fswipe 1.6s ease-in-out infinite}
 @keyframes fswipe{0%,100%{translate:6px 0}50%{translate:-6px 0}}
+
+/* ---- Jogar: 3 opções ---- */
+.jgopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;width:100%;max-width:900px;margin-top:10px}
+.jgo{position:relative;border:5px solid var(--out);border-radius:24px;padding:22px 16px;color:#fff;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 var(--out);text-align:center;transition:transform .12s}
+.jgo:active{transform:translateY(4px);box-shadow:0 2px 0 var(--out)}
+.jgo .ji{font-size:64px;line-height:1}.jgo b{font-family:"Lilita One";font-size:28px;-webkit-text-stroke:1.5px var(--out);paint-order:stroke fill}.jgo small{font-size:15px;opacity:.95}
+.jfest{background:linear-gradient(160deg,#e8243a,#8a0f2a);outline:4px solid #ffd21f}
+.jmap{background:linear-gradient(160deg,#3aa04a,#1a5a2a)}.js2{background:linear-gradient(160deg,#4a8ad8,#2a3a8a)}
+.jnew{position:absolute;top:-12px;right:14px;background:var(--yel);color:var(--out);font-weight:800;border-radius:999px;padding:2px 12px;border:3px solid var(--out);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{transform:scale(1.12)}}
+/* ---- Festivo de Natal ---- */
+#s-fest{background:radial-gradient(ellipse at top,#1a4a7a,#0b1d38)}
+#s-fest.battle{overflow:hidden;touch-action:none;padding:max(4px,env(safe-area-inset-top)) 4px max(4px,env(safe-area-inset-bottom))}
+#s-fest.battle .fstb{display:none}
+#fsbattle{flex-direction:column;width:100%;height:100%;max-width:640px;gap:4px;user-select:none;-webkit-user-select:none}
+.fstop{display:flex;align-items:center;gap:8px}.fsvs{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--out);border-radius:999px;padding:4px 14px;font-weight:700}
+.fsme{color:#4fb3ff}.fsfoe{color:#ff6a7a}#fstime{font-family:"Lilita One";font-size:26px;color:var(--yel)}#fstime.hurry{color:#ff3a5a;animation:pulse .5s infinite alternate}
+#fsboard{flex:1;min-height:0;position:relative}#fscv{position:absolute;inset:0;touch-action:none}
+.fshand{background:linear-gradient(#5a1020,#3a0a18);border:4px solid var(--out);border-radius:18px;padding:6px}
+.fsnext{position:relative;height:20px;background:var(--out);border-radius:999px;overflow:hidden;margin-bottom:6px}
+#fsbar{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2a9a4a,#7dff4a)}#fsnextt{position:relative;display:block;text-align:center;font-size:13px;font-weight:700;line-height:20px}
+#fscards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fscard{position:relative;border:4px solid var(--out);border-radius:14px;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;background:linear-gradient(#ff5a6a,#b8182a);box-shadow:0 4px 0 var(--out)}
+.fscard.def{background:linear-gradient(#5ab8ff,#2a5ab8)}
+.fscard img{width:min(70px,17vw);height:min(70px,17vw);pointer-events:none}.fscard b{font-size:13px;text-align:center;line-height:1.1}
+.fscard .fsr{font-size:10px;font-weight:800;background:var(--out);border-radius:999px;padding:1px 8px;color:var(--yel)}
+.fscard.sel{outline:4px solid var(--yel);transform:translateY(-6px)}
+.fscard.used{filter:grayscale(1) brightness(.5);cursor:default}.fscard i{position:absolute;top:30%;font-size:34px;font-style:normal;color:#7dff4a}
+#fsghost{position:fixed;display:none;pointer-events:none;z-index:999;transform:translate(-50%,-70%)}#fsghost img{width:76px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.fshow h3{margin:0 0 6px;color:var(--yel)}.fsatk{color:#ff8a9a;font-weight:800}.fsdef{color:#7cc8ff;font-weight:800}
+.fsstages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fsstage{position:relative;border:5px solid var(--out);border-radius:20px;padding:14px 10px;background:linear-gradient(160deg,#2a9a4a,#14502a);color:#fff;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 var(--out)}
+.fsstage:nth-child(2){background:linear-gradient(160deg,#c8243a,#6a0f1f)}.fsstage:nth-child(3){background:linear-gradient(160deg,#4a8ad8,#1a3a7a)}
+.fsstage b{font-family:"Lilita One";font-size:22px}.fsstage .fsn{font-size:13px;font-weight:800;color:var(--yel)}
+.fsrw{display:flex;align-items:center;gap:6px;background:var(--out);border-radius:999px;padding:2px 12px;font-weight:700}.fsrw img{width:30px}
+.fsstage.lock{filter:grayscale(.8) brightness(.6);cursor:not-allowed}.fslk{font-size:13px}
+.fsdeck{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+@media (max-height:820px){.fscard img{width:52px;height:52px}.fscard b{font-size:12px}}
+@media (orientation:landscape) and (max-height:620px){
+#fsbattle{max-width:none;display:grid!important;grid-template-columns:1fr minmax(170px,30vw);grid-template-rows:auto 1fr;gap:6px}
+.fstop{grid-column:1/3}#fsboard{grid-column:1;grid-row:2}
+.fshand{grid-column:2;grid-row:2;display:flex;flex-direction:column;min-height:0}
+#fscards{grid-template-columns:1fr;grid-auto-rows:1fr;flex:1;min-height:0}
+.fscard{flex-direction:row;justify-content:flex-start;gap:6px;padding:2px 8px}.fscard img{width:40px;height:40px}.fscard .fsr{position:absolute;top:-8px;right:6px}
+.fsvs{padding:0 14px}#fstime{font-size:20px}}
+.fsdk{display:flex;flex-direction:column;align-items:center;text-align:center;background:rgba(0,0,0,.25);border-radius:12px;padding:6px}.fsdk img{width:56px}.fsdk small{font-size:12px;opacity:.85}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -436,7 +482,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 20/12 · 14</div>
+  <div id="ver">versão 20/12 · 15</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -600,6 +646,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/ranked.js"></script>
 <script src="js/armas_bal.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/natal.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>
