@@ -280,7 +280,7 @@ function fireWeapon(w) {
     }
     case 'bounce': {
       for (let i = 0; i < st.amount; i++) { const t = randomEnemyNear(p.x, p.y, 500); const a = t ? Math.atan2(t.y - p.y, t.x - p.x) : Math.random() * 6.28;
-        mkProj({ kind: 'bounce', vx: Math.cos(a) * st.speed, vy: Math.sin(a) * st.speed, r: st.area, dmg: st.dmg, pierce: w.evolved ? 999 : st.pierce, life: st.range * st.dur, icon: 'ball', col: def.color, w, vr: 8 }); }
+        mkProj({ kind: 'bounce', vx: Math.cos(a) * st.speed, vy: Math.sin(a) * st.speed, r: st.area, dmg: st.dmg, pierce: w.evolved ? 999 : st.pierce, life: st.range * st.dur, icon: def.picon || 'ball', col: def.color, w, vr: 8 }); }
       Audio.play('shoot'); break;
     }
     case 'meteor': case 'rain': case 'smite': {
@@ -300,7 +300,7 @@ function fireWeapon(w) {
     }
     case 'ghost': {
       for (let i = 0; i < st.amount; i++) { const a = Math.random() * 6.28;
-        mkProj({ kind: 'ghost', vx: Math.cos(a) * st.speed, vy: Math.sin(a) * st.speed, r: st.area * (w.evolved ? 1.3 : 1), dmg: st.dmg, pierce: 999, life: def.range * st.dur, icon: 'ghost', col: def.color, w, vr: 0, rehit: 0.5, ph: Math.random() * 6, homing: randomEnemyNear(p.x, p.y, 600), turn: 2 }); }
+        mkProj({ kind: 'ghost', vx: Math.cos(a) * st.speed, vy: Math.sin(a) * st.speed, r: st.area * (w.evolved ? 1.3 : 1), dmg: st.dmg, pierce: 999, life: def.range * st.dur, icon: def.picon || 'ghost', col: def.color, w, vr: 0, rehit: 0.5, ph: Math.random() * 6, homing: randomEnemyNear(p.x, p.y, 600), turn: 2 }); }
       break;
     }
     case 'vortex': case 'aura': {
@@ -354,7 +354,7 @@ function fireWeapon(w) {
     }
     case 'spiral': {
       const arms = st.amount + (w.evolved ? 3 : 0);
-      for (let i = 0; i < arms; i++) { const a = G.spiralAng + i * Math.PI * 2 / arms; mkProj({ vx: Math.cos(a) * st.speed, vy: Math.sin(a) * st.speed, r: st.area, dmg: st.dmg, pierce: st.pierce, life: st.range / st.speed, icon: 'banana', col: def.color, w, glow: true, vr: 12 }); }
+      for (let i = 0; i < arms; i++) { const a = G.spiralAng + i * Math.PI * 2 / arms; mkProj({ vx: Math.cos(a) * st.speed, vy: Math.sin(a) * st.speed, r: st.area, dmg: st.dmg, pierce: st.pierce, life: st.range / st.speed, icon: def.picon || 'banana', col: def.color, w, glow: true, vr: 12 }); }
       G.spiralAng += 0.42; break;
     }
   }
@@ -1129,7 +1129,7 @@ function updateZones(dt) {
         if (z.tick <= 0) { z.tick = z.tickT; areaDamage(z.x, z.y, z.r, z.dmg, { col: z.col, w: z.w, fx: z.fx, noKnock: true, silent: true }); }
         break; }
       case 'etrap': {
-        enemiesAround(z.x, z.y, z.r, e => { if (z.t <= 0 || e.dead || e.spawnT > 0) return; if (Math.hypot(e.x - z.x, e.y - z.y) < z.r + e.r * 0.7) { z.t = 0; shockEnemy(e, z.dmg * (z.w.evolved ? 2 : 1), z.w); if (z.w.evolved) { let k = 0; enemiesAround(e.x, e.y, 150, o => { if (o !== e && !o.dead && k < 4) { k++; G.fx.push({ type: 'bolt', pts: [[e.x, e.y], [o.x, o.y]], t: 0.25, T: 0.25, col: '#7fe8ff', w: 3 }); shockEnemy(o, z.dmg * 2, z.w); } }); } } });
+        enemiesAround(z.x, z.y, z.r, e => { if (z.t <= 0 || e.dead || e.spawnT > 0) return; if (Math.hypot(e.x - z.x, e.y - z.y) < z.r + e.r * 0.7) { z.t = 0; if (z.w.def.mine) { explosion(z.x, z.y, z.w.def.mine * G.S.area * (z.w.evolved ? 1.5 : 1), z.dmg * (z.w.evolved ? 2 : 1), z.col, { w: z.w, fx: z.w.def.fx }); return; } shockEnemy(e, z.dmg * (z.w.evolved ? 2 : 1), z.w); if (z.w.evolved) { let k = 0; enemiesAround(e.x, e.y, 150, o => { if (o !== e && !o.dead && k < 4) { k++; G.fx.push({ type: 'bolt', pts: [[e.x, e.y], [o.x, o.y]], t: 0.25, T: 0.25, col: '#7fe8ff', w: 3 }); shockEnemy(o, z.dmg * 2, z.w); } }); } } });
         break; }
       case 'sdark': z.tick -= dt; if (z.tick <= 0) { z.tick = z.tickT; for (const e of enemiesOnScreen()) damageEnemy(e, z.dmg, { silent: true, noKnock: true }); } break;
     }

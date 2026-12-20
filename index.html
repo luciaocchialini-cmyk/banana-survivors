@@ -333,6 +333,8 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .rkmaps{display:flex;flex-direction:column;gap:8px}.rkmaps div{background:rgba(0,0,0,.25);border-radius:14px;padding:8px;animation:rkpop .45s backwards}.rkmaps small{display:block;opacity:.7}.rkmaps b{font-size:22px;color:var(--yel)}
 @keyframes rkpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 .rkdraw{display:flex;flex-direction:column;align-items:center;font-size:60px;min-height:170px;justify-content:center}.rkdraw img{width:120px}.rkdraw b{font-size:26px;color:var(--yel)}
+.wtabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wcount{width:100%;font:700 16px Fredoka,sans-serif;color:var(--yel)}
+.wtabs .chip[style*="--rc"]{border-color:var(--rc)}.wtabs .chip.on[style*="--rc"]{background:var(--rc);color:#1a0a2a}
 #adminbtn{position:absolute;left:10px;top:max(10px,env(safe-area-inset-top));z-index:5;font-size:15px;padding:8px 14px;width:auto}
 #adminbtn.on{background:linear-gradient(#fff3a0,#ffb81f);color:#5a2a00;box-shadow:0 0 14px rgba(255,200,40,.8)}
 #admincode{width:100%;font:700 34px Fredoka,sans-serif;letter-spacing:10px;text-align:center;text-transform:uppercase;padding:10px;border-radius:14px;border:3px solid #1a0a2a;margin:6px 0}
@@ -434,7 +436,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 20/12 · 12</div>
+  <div id="ver">versão 20/12 · 13</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -580,7 +582,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/novos.js"></script>
 <script src="js/mythic.js"></script>
 <script src="js/cosmos.js"></script>
+<script src="js/armas.js"></script>
 <script src="js/art.js"></script>
+<script src="js/armas_ic.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>
 <script src="js/render.js"></script>
@@ -594,6 +598,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/evolu.js"></script>
 <script src="js/backup.js"></script>
 <script src="js/ranked.js"></script>
+<script src="js/armas_bal.js"></script>
 <script src="js/admin.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
