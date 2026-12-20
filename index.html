@@ -319,6 +319,20 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 #ldgo{display:none;margin-top:10px;font-family:"Lilita One",sans-serif;font-size:clamp(26px,5vw,40px);color:var(--yel);-webkit-text-stroke:2.5px var(--out);paint-order:stroke fill;text-shadow:0 4px 0 var(--out);animation:ldpulse .9s ease-in-out infinite}
 @keyframes ldpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 #loader.done #ldpct{display:none}
+.menu .rkb{font-size:19px;background:linear-gradient(#ffe14a,#ff9a1a);color:#3a1a00}
+.menu .xmasb{grid-column:1/-1}
+.evobox{display:flex;flex-direction:column;gap:6px}
+.evor{display:flex;align-items:center;gap:8px;justify-content:space-between;background:rgba(0,0,0,.22);border-radius:12px;padding:6px 8px}
+.evor.done{background:rgba(125,255,74,.14)}.evor small{opacity:.9}.evor .btn{flex:none;white-space:nowrap}
+.rkcenter{text-align:center;display:flex;flex-direction:column;align-items:center}
+.rkround{font:700 18px Fredoka,sans-serif;color:var(--yel);letter-spacing:1px;text-transform:uppercase}
+.rktab{width:100%;border-collapse:collapse;text-align:center;font-size:15px}.rktab th{font-size:12px;color:var(--yel);padding:4px}.rktab td{padding:6px 4px;border-top:2px solid rgba(255,255,255,.08);font-size:20px}
+.rktab .rkn{text-align:left;font-size:15px;white-space:nowrap}.rktab .rkn img{width:30px;vertical-align:middle}
+.rkp{display:flex;align-items:center;gap:8px;margin-bottom:10px}.rkp img{width:58px;flex:none}.rkpf{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rkpf input,.rkpf select{width:100%;font:600 17px Fredoka,sans-serif;padding:8px 10px;border-radius:12px;border:3px solid #1a0a2a;background:#fff;color:#1a0a2a}
+.rkmaps{display:flex;flex-direction:column;gap:8px}.rkmaps div{background:rgba(0,0,0,.25);border-radius:14px;padding:8px;animation:rkpop .45s backwards}.rkmaps small{display:block;opacity:.7}.rkmaps b{font-size:22px;color:var(--yel)}
+@keyframes rkpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.rkdraw{display:flex;flex-direction:column;align-items:center;font-size:60px;min-height:170px;justify-content:center}.rkdraw img{width:120px}.rkdraw b{font-size:26px;color:var(--yel)}
 #adminbtn{position:absolute;left:10px;top:max(10px,env(safe-area-inset-top));z-index:5;font-size:15px;padding:8px 14px;width:auto}
 #adminbtn.on{background:linear-gradient(#fff3a0,#ffb81f);color:#5a2a00;box-shadow:0 0 14px rgba(255,200,40,.8)}
 #admincode{width:100%;font:700 34px Fredoka,sans-serif;letter-spacing:10px;text-align:center;text-transform:uppercase;padding:10px;border-radius:14px;border:3px solid #1a0a2a;margin:6px 0}
@@ -420,7 +434,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 20/12 · 11</div>
+  <div id="ver">versão 20/12 · 12</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -577,6 +591,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/minigames.js"></script>
 <script src="js/s2.js"></script>
 <script src="js/xmasshop.js"></script>
+<script src="js/evolu.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/ranked.js"></script>
 <script src="js/admin.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>

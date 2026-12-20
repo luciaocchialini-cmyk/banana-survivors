@@ -29,6 +29,7 @@ const Admin = {
     for (const w of WEAPONS) save.evoSeen[w.id] = true;
     for (const f of FUSIONS) save.evoSeen[f.id] = true;
     save.season2 = true;
+    if (typeof EVOS !== 'undefined') { save.evo = save.evo || {}; for (const id in EVOS) { save.evo[id] = 3; delete PORTRAIT[id]; } }
     const td = S2.prog(); td.worlds = S2_WORLDS.map(() => ({ stars: 3 }));
     if (save.coins < 999999) { save.totalCoins += 999999 - save.coins; save.coins = 999999; }
     writeSave(); UI.coins(); Admin.badge();
@@ -58,7 +59,7 @@ const Admin = {
     if (ok === null) { msgBox('🔐 Admin', '<p>Este navegador não consegue verificar o código. Abra o jogo pelo link https.</p>', [['OK', 'pur']]); return; }
     if (!ok) { Audio.play('hurt'); msgBox('🔐 Admin', '<p>Código errado.</p>', [['Tentar de novo', 'grn', () => Admin.open()], ['Fechar', 'pur']]); return; }
     Admin.grantAll(); Audio.play('buy');
-    msgBox('👑 Agora você é ADMIN!', '<p>Tudo foi liberado: todas as bananas (até as míticas e galácticas), todas as armas, os 4 mundos zerados em todas as dificuldades, a Temporada 2 com 3 estrelas, melhorias no máximo, todas as conquistas e a lojinha de Natal inteira — e 999.999 moedas.</p>',
+    msgBox('👑 Agora você é ADMIN!', '<p>Tudo foi liberado: todas as bananas (até as míticas e galácticas), todas as armas, os 4 mundos zerados em todas as dificuldades, a Temporada 2 com 3 estrelas, melhorias no máximo, todas as evoluções, todas as conquistas e a lojinha de Natal inteira — e 999.999 moedas.</p>',
       [['Demais!', 'grn']]);
   },
 };
