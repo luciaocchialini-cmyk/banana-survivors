@@ -52,7 +52,7 @@ for (const e of ENEMIES.slice(-20)) ENEMY_BY_ID[e.id] = e;
 WORLDS.push({ id:4, name:'Dimensão Cósmica', short:'Cosmos', boss:'boss_imperador', secret:'secret_buraco', secretWorld:true,
   minis:['mini_ovni','mini_quasar','mini_devorador'],
   ground:'#1c1240', ground2:'#2a1a5a', ground3:'#120a2c', accent:'#3affe0',
-  desc:'MUNDO SECRETO! Além das estrelas: alienígenas, buracos negros e o temível Imperador Cósmico. O mundo mais difícil da Temporada 1.',
+  desc:'MUNDO SECRETO! Além das estrelas: alienígenas, buracos negros e o temível Imperador Cósmico. O mundo mais difícil da Temporada 1, e o mais rápido: só 3 minutos até o chefão!',
   music:{ tempo:128, scale:[0,2,3,7,10], root:55, wave:'square' },
   events:['meteoros','horda_dourada','bau','eclipse','chuva_moedas'] });
 

@@ -132,6 +132,9 @@ function startRun(charId, worldId, diff, mods) {
     shake: 0, cam: { x: 0, y: 0 }, spiralAng: 0, chunks: new Map(), lvQueue: 0, newAch: [], seen: {}, darkness: 0, hitFlash: 0,
     stats: { dmg: 0 }, nextSiege: 200, spawnedTotal: 0, result: null,
   };
+  // Mundo 4 (secreto) é rápido: 3 minutos até o chefão. Tudo acontece 600/180 vezes mais rápido.
+  G.ts = worldId === 4 ? 600 / 180 : 1; G.bossAt = 600 / G.ts; G.xpM = worldId === 4 ? 1.3 : 1;
+  G.nextMini = 150 / G.ts; G.nextEvent /= G.ts; G.nextSiege = 200 / G.ts;
   computeStats(); G.p.hp = G.S.maxhp;
   G.towers = makeTowers();
   addWeapon(G.char.weapon);
@@ -480,12 +483,13 @@ function hurtPlayer(dmg) {
 // pula 1 minuto da partida (lançamento Relógio Adiantado ou relógio achado no mapa)
 function skipMinute(dmg, R, big, sub) {
   const p = G.p;
-  G.time += 60; G.skipped = (G.skipped || 0) + 1; G.nextClock += 60;
-  for (const l of G.later) l.t += 60; for (const e of G.enemies) if (e.shockEnd) e.shockEnd += 60;
+  const J = G.wid === 4 ? 20 : 60; // no mundo rápido (3 min) o relógio pula 20 segundos
+  G.time += J; G.skipped = (G.skipped || 0) + 1; G.nextClock += J;
+  for (const l of G.later) l.t += J; for (const e of G.enemies) if (e.shockEnd) e.shockEnd += J;
   G.zones.push({ type: 'ring', x: p.x, y: p.y, r: 20, R, cur: 20, t: 0.6, T: 0.6, dmg, col: '#ffd21f', hit: new Set(), fx: { freeze: big ? 4 : 1.5 } });
   if (big) { G.freezeAll = 4; healPlayer(G.S.maxhp * 0.2); }
   G.fx.push({ type: 'flash', t: 0.4, T: 0.4, col: '#fff3a0' }); G.shake = 8;
-  UI.banner('+1 MINUTO!', sub, '#ffd21f'); Audio.play('evolve');
+  UI.banner(J === 60 ? '+1 MINUTO!' : '+' + J + ' SEGUNDOS!', sub, '#ffd21f'); Audio.play('evolve');
 }
 function shockEnemy(e, dps, w) {
   // paralisa por 10s (chefões só 1,5s) e dá choque a cada segundo
@@ -524,7 +528,7 @@ function collect(q) {
   }
 }
 function gainXp(v) {
-  G.xp += v * G.S.growth;
+  G.xp += v * G.S.growth * (G.xpM || 1);
   while (G.xp >= G.xpNext) { G.xp -= G.xpNext; G.level++; G.xpNext = Math.floor(5 + G.level * 4 + G.level * G.level * 0.35); G.lvQueue++; }
 }
 
@@ -615,7 +619,7 @@ function lvlDesc(w) {
 // ================== INIMIGOS ==================
 function spawnEnemy(id, x, y, opts = {}) {
   const def = ENEMY_BY_ID[id]; if (!def) return null;
-  const t = G.time, D = G.diff;
+  const t = G.time * (G.ts || 1), D = G.diff;
   let hpM = D.hp * (1 + t / 130 + (t / 260) ** 2) * (G.infinite ? 1 + (t - 600) / 100 : 1);
   if (def.kind === 'boss' || def.kind === 'secret') hpM = D.hp * Math.max(1, 1 + (G.level - 15) * 0.07);
   if (def.kind === 'mini') hpM = D.hp * (1 + t / 300) * Math.max(1, 1 + (G.level - 10) * 0.04);
@@ -641,7 +645,7 @@ function spawnPos(extra = 0) {
 function worldPool() {
   const all = ENEMIES.filter(e => e.world === G.wid);
   const normals = all.filter(e => e.kind === 'normal'), specials = all.filter(e => e.kind === 'special');
-  const t = G.time;
+  const t = G.time * (G.ts || 1);
   const kN = Math.min(normals.length, 3 + Math.floor(t / 45)), kS = t < 50 ? 0 : Math.min(specials.length, 1 + Math.floor((t - 50) / 70));
   return { normals: normals.slice(0, kN), specials: specials.slice(0, kS) };
 }
@@ -650,10 +654,10 @@ function director(dt) {
   // mini-chefões
   if (t >= G.nextMini && G.miniIdx < 3 && !G.bossSpawned) {
     const id = G.world.minis[G.miniIdx++]; const [x, y] = spawnPos(); const m = spawnEnemy(id, x, y); G.mini = m;
-    UI.banner('MINI-CHEFÃO!', m.def.name, '#ff8a3a'); Audio.play('warn'); G.nextMini += 150;
+    UI.banner('MINI-CHEFÃO!', m.def.name, '#ff8a3a'); Audio.play('warn'); G.nextMini += 150 / G.ts;
   }
   // chefão principal
-  if (t >= 600 && !G.bossSpawned) {
+  if (t >= G.bossAt && !G.bossSpawned) {
     G.bossSpawned = true; const [x, y] = [G.p.x, G.p.y - 260];
     const b = spawnEnemy(G.world.boss, x, y); G.boss = b; bossEntry(b);
   }
@@ -673,13 +677,14 @@ function director(dt) {
     }
   }
   // eventos
-  if (!G.sigDone && t >= 240 && !G.event && !(G.boss && !G.boss.dead)) { G.sigDone = true; startEvent(SIGNATURE_EVENT[G.wid]); }
+  if (!G.sigDone && t >= 240 / G.ts && !G.event && !(G.boss && !G.boss.dead)) { G.sigDone = true; startEvent(SIGNATURE_EVENT[G.wid]); }
   if (t >= G.nextEvent && !G.event && !(G.boss && !G.boss.dead)) startEvent();
   // cerco
-  if (t >= G.nextSiege && !G.boss) { G.nextSiege += 150 + Math.random() * 60; siege(); }
+  if (t >= G.nextSiege && !G.boss) { G.nextSiege += (150 + Math.random() * 60) / G.ts; siege(); }
   // hordas normais
   const bossOn = G.boss && !G.boss.dead;
-  let rate = (1.0 + t / 45 + (t / 160) ** 2) * (G.wid === 1 ? 1 : G.wid === 3 ? 1.15 : G.wid === 4 ? 1.2 : 0.85) * G.diff.spawn * (G.mods.horda ? 1.6 : 1) * G.S.curse * (bossOn ? 0.35 : 1) * (G.infinite ? 1.4 : 1);
+  const ts_ = t * G.ts;
+  let rate = (1.0 + ts_ / 45 + (ts_ / 160) ** 2) * (G.wid === 1 ? 1 : G.wid === 3 ? 1.15 : G.wid === 4 ? 1.2 : 0.85) * G.diff.spawn * (G.mods.horda ? 1.6 : 1) * G.S.curse * (bossOn ? 0.35 : 1) * (G.infinite ? 1.4 : 1);
   if (G.event?.id === 'nevasca') rate *= 1.3;
   G.spawnAcc += rate * dt;
   const pool = worldPool();
@@ -741,7 +746,7 @@ function updateEnemies(dt) {
       case 'ranged': {
         const want = 250; const m = d > want + 40 ? 1 : d < want - 40 ? -0.8 : 0;
         e.x += (dx * m - dy * 0.3) * spd * dt; e.y += (dy * m + dx * 0.3) * spd * dt;
-        e.st -= dt; if (e.st <= 0 && d < 520 && target) { e.st = e.def.shot.cd * (0.8 + Math.random() * 0.4); const n = e.def.shot.burst || 1; for (let i = 0; i < n; i++) later(i * 0.15, () => !e.dead && ebullet(e.x, e.y, Math.atan2(p.y - e.y, p.x - e.x), e.def.shot.spd, e.def.shot.dmg * G.diff.dmg * (1 + G.time / 600), e.def.shot.col, e.def.shot.r || 7)); }
+        e.st -= dt; if (e.st <= 0 && d < 520 && target) { e.st = e.def.shot.cd * (0.8 + Math.random() * 0.4); const n = e.def.shot.burst || 1; for (let i = 0; i < n; i++) later(i * 0.15, () => !e.dead && ebullet(e.x, e.y, Math.atan2(p.y - e.y, p.x - e.x), e.def.shot.spd, e.def.shot.dmg * G.diff.dmg * (1 + G.time * (G.ts || 1) / 600), e.def.shot.col, e.def.shot.r || 7)); }
         break;
       }
       case 'exploder': {
@@ -821,7 +826,7 @@ function bossAI(e, dt, dx, dy, d, spd) {
 const SIGNATURE_EVENT = { 1: 'cogumelos', 2: 'avalanche', 3: 'erupcao', 4: 'gravidade' };
 function startEvent(forced) {
   const list = G.world.events.concat(SIGNATURE_EVENT[G.wid]); const id = forced || list[(Math.random() * list.length) | 0];
-  G.nextEvent = G.time + 75 + Math.random() * 45;
+  G.nextEvent = G.time + (75 + Math.random() * 45) / (G.ts || 1);
   const names = { estouro: ['ESTOURO DA MANADA!', 'Ratos em disparada!'], nevasca: ['NEVASCA!', 'Visibilidade reduzida e mais monstros'], meteoros: ['CHUVA DE METEOROS!', 'Cuidado com o céu!'], eclipse: ['ECLIPSE!', 'Monstros mais rápidos, experiência em dobro'], horda_dourada: ['HORDA DOURADA!', 'Caçe os monstros dourados!'], bau: ['BAÚ SECRETO!', 'Siga a seta para encontrá-lo'], chuva_moedas: ['CHUVA DE MOEDAS!', 'Pegue todas!'], cogumelos: ['COGUMELOS MÁGICOS!', 'Pegue os cogumelos brilhantes para ganhar poderes!'], avalanche: ['AVALANCHE!', 'Desvie das bolas de neve gigantes!'], erupcao: ['ERUPÇÃO VULCÂNICA!', 'Gêiseres de lava por toda parte!'], gravidade: ['BURACOS NEGROS!', 'Eles puxam tudo! Não caia no centro!'] };
   UI.banner(names[id][0], names[id][1], '#7fe8ff'); Audio.play('warn');
   switch (id) {
@@ -1216,6 +1221,6 @@ function ensureDaily() {
   save.daily = { date: k, missions }; writeSave();
 }
 function continueInfinite() {
-  G.infinite = true; G.secretAt = G.time + 150; STATE = 'play'; Audio.startMusic(G.world.music);
+  G.infinite = true; G.secretAt = G.time + 150 / (G.ts || 1); STATE = 'play'; Audio.startMusic(G.world.music);
   UI.banner('MODO INFINITO', 'Um chefão secreto se aproxima...', '#ff6bff');
 }

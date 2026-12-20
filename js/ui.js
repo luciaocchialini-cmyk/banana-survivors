@@ -188,7 +188,7 @@ const UI = {
     $('lvl').textContent = 'NV ' + G.level;
     $('hpfill').style.width = Math.max(0, p.hp / G.S.maxhp * 100) + '%';
     $('hptxt').textContent = Math.ceil(Math.max(0, p.hp)) + ' / ' + G.S.maxhp;
-    $('timer').textContent = fmtT(G.time); $('timer').style.color = G.time >= 540 && !G.bossSpawned ? '#ff8a9a' : '#fff';
+    $('timer').textContent = fmtT(G.time); $('timer').style.color = G.time >= (G.bossAt || 600) - 60 && !G.bossSpawned ? '#ff8a9a' : '#fff';
     $('hkills').textContent = '☠ ' + fmtN(G.kills); $('hcoins').textContent = '● ' + fmtN(G.coins);
     const sb = $('supbtn'); sb.style.setProperty('--p', G.supCharge + '%'); sb.classList.toggle('ready', G.supCharge >= 100); $('suptxt').textContent = G.supCharge >= 100 ? 'SUPREMO!' : Math.floor(G.supCharge) + '%';
     const sp = $('shieldp'); if (G.S.shieldCd) { sp.style.display = 'block'; sp.firstChild.style.width = (p.shield ? 100 : (1 - p.shieldT / G.S.shieldCd) * 100) + '%'; } else sp.style.display = 'none';
