@@ -1,6 +1,6 @@
 // modo offline: guarda o jogo no aparelho. Online, sempre busca a versão mais nova primeiro.
-const CACHE = 'banana-survivors-v11';
-const FILES = ['./', 'index.html', 'manifest.json', 'thumb.jpg', 'og-image.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'js/art.js', 'js/audio.js', 'js/cosmos.js', 'js/data.js', 'js/loader.js', 'js/fort.js', 'js/game.js', 'js/minigames.js', 'js/mythic.js', 'js/novos.js', 'js/rank.js', 'js/share.js', 'js/render.js', 'js/s2.js', 'js/towers.js', 'js/ui.js', 'js/xmas.js', 'js/xmasshop.js'];
+const CACHE = 'banana-survivors-v12';
+const FILES = ['./', 'index.html', 'manifest.json', 'thumb.jpg', 'og-image.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'js/art.js', 'js/audio.js', 'js/cosmos.js', 'js/data.js', 'js/loader.js', 'js/admin.js', 'js/fort.js', 'js/game.js', 'js/minigames.js', 'js/mythic.js', 'js/novos.js', 'js/rank.js', 'js/share.js', 'js/render.js', 'js/s2.js', 'js/towers.js', 'js/ui.js', 'js/xmas.js', 'js/xmasshop.js'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {})); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
