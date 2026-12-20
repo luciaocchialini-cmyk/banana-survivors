@@ -429,6 +429,24 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .fscard{flex-direction:row;justify-content:flex-start;gap:6px;padding:2px 8px}.fscard img{width:40px;height:40px}.fscard .fsr{position:absolute;top:-8px;right:6px}
 .fsvs{padding:0 14px}#fstime{font-size:20px}}
 .fsdk{display:flex;flex-direction:column;align-items:center;text-align:center;background:rgba(0,0,0,.25);border-radius:12px;padding:6px}.fsdk img{width:56px}.fsdk small{font-size:12px;opacity:.85}
+
+/* ---- Tokens e Caixa Final ---- */
+.tkpill{border-color:#7fe8ff;color:#7fe8ff;padding:4px 14px 4px 8px}.tkpill b{font-size:18px}
+#tkbox{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;background:rgba(10,4,24,.78);padding:12px}
+#tkbox.on{display:flex}
+.tkin{width:min(440px,100%);background:linear-gradient(#3a1870,#22104a);border:6px solid var(--out);outline:4px solid #7fe8ff;border-radius:26px;padding:16px;text-align:center;animation:tkpop .35s}
+@keyframes tkpop{from{transform:scale(.6);opacity:0}}
+.tkin h2{margin:0;font-family:"Lilita One";font-size:34px;color:var(--yel);-webkit-text-stroke:2px var(--out);paint-order:stroke fill}
+.tkrow{display:flex;justify-content:space-around;margin:10px 0;background:rgba(0,0,0,.3);border-radius:16px;padding:8px}
+.tks{font-size:34px;color:#4a3a6a;-webkit-text-stroke:2px var(--out)}.tks.on{color:var(--yel);text-shadow:0 0 10px rgba(255,210,31,.7)}
+.tkq{font-family:"Lilita One";font-size:24px;margin-top:4px}
+.tkbase{font-family:"Lilita One";font-size:26px;color:#7fe8ff}
+.tkreel{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.tkc{background:var(--out);border:3px solid #5a3a9a;border-radius:10px;padding:8px 0;font-family:"Lilita One";font-size:18px;color:#c8b8ff;transition:transform .08s}
+.tkc.hi{background:#7fe8ff;color:var(--out);border-color:#fff;transform:scale(1.15)}
+.tkc.win{background:var(--yel);color:var(--out);border-color:#fff;transform:scale(1.25);box-shadow:0 0 18px var(--yel)}
+.tkres{font-family:"Lilita One";font-size:clamp(20px,6vw,30px);color:var(--yel);margin:6px 0 10px;-webkit-text-stroke:1.5px var(--out);paint-order:stroke fill;animation:tkpop .3s}
+.tkres.big{font-size:clamp(22px,6.5vw,38px);animation:tkpop .3s,pulse .5s .3s infinite alternate}.tkres b{color:#7fe8ff}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -482,7 +500,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 20/12 · 15</div>
+  <div id="ver">versão 20/12 · 16</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -647,6 +665,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/armas_bal.js"></script>
 <script src="js/admin.js"></script>
 <script src="js/natal.js"></script>
+<script src="js/tokens.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>
