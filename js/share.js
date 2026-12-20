@@ -12,7 +12,7 @@ function scoreCard(e) {
   const fit = (t, max, size) => { x.font = size + 'px "Lilita One",sans-serif'; while (size > 30 && x.measureText(t).width > max) { size -= 4; x.font = size + 'px "Lilita One",sans-serif'; } return size; };
   txt('BANANA', S / 2, 140, 96, '#ffd21f', 16); txt('SURVIVORS', S / 2, 215, 70, '#7dff4a', 14);
   try { const sp = makeBananaSprite(ch, 64, 5).c; x.drawImage(sp, S / 2 - 175, 225, 350, 350); } catch (err) { }
-  const nick = (save.nick || '').trim() || 'Banana Anônima';
+  const nick = (save.admin ? '👑 ' : '') + ((save.nick || '').trim() || 'Banana Anônima');
   txt(nick + ' fez', S / 2, 625, fit(nick + ' fez', 900, 60), '#fff', 10);
   const sc = fmtN(e.score || 0) + ' pts'; txt(sc, S / 2, 750, fit(sc, 920, 140), '#ffd21f', 18);
   const info = [ch.name, w ? w.short : '', DIFF_SHORT[e.diff] || ''].filter(Boolean).join(' · ');

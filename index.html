@@ -188,6 +188,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cloudbox small{background:rgba(26,16,36,.85);border:2px solid var(--out);border-radius:10px;padding:3px 8px;font-size:13px;max-width:240px;text-align:right}
 .menu .s2b{grid-column:1/3;font-size:22px;background:linear-gradient(#ff9a5a,#e0402a);color:#fff}
 .menu .s2b.locked{filter:grayscale(.7);opacity:.85}
+.menu .adminb{grid-column:1/4;font-size:16px;padding:6px;background:linear-gradient(#5a5a7a,#2a2a40);color:#ffe9a8}
+.admintag{font-family:"Lilita One";font-size:22px;color:#1a1024;background:linear-gradient(#fff07a,#ffb800);border:4px solid var(--out);border-radius:14px;padding:2px 14px;margin:-6px 0 6px;box-shadow:0 0 18px rgba(255,210,31,.7);transform:rotate(-2deg)}
+.admbox{max-width:480px;margin:0 auto;text-align:center}.admbox h3{font-size:28px;color:var(--yel)}.admcrown{font-size:64px;line-height:1}
+.admcode{font-family:"Lilita One";font-size:36px;letter-spacing:10px;text-align:center;text-transform:uppercase;width:min(300px,100%);padding:8px;border-radius:14px;border:4px solid var(--out);margin:8px auto;display:block}
+#admgo{font-size:22px;padding:8px 30px}.admlist{text-align:left;line-height:1.5;margin:8px 0 14px;padding-left:20px}
 .s2head{display:flex;gap:16px;align-items:center;margin-bottom:14px}.s2head img{width:110px;height:110px;flex:none}
 .s2grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .s2w{border:4px solid var(--out);border-radius:18px;padding:12px;color:#fff;position:relative;overflow:hidden}
@@ -417,8 +422,9 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 20/12 · 10</div>
+  <div id="ver">versão 20/12 · 11</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span></div>
+  <div id="admintag" class="admintag" hidden>👑 ADMIN</div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
     <button class="btn rankb" data-go="rank">Recordes</button>
@@ -430,6 +436,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
     <button class="btn pur" data-go="collection">Coleção</button>
     <button class="btn pur" data-go="ach">Conquistas</button>
     <button class="btn xmasb" data-go="xmas" data-mode="1">🎄 Natal</button>
+    <button class="btn adminb" id="adminbtn" data-go="admin">🔐 Admin</button>
   </div>
 </section>
 <div class="corner" id="corner"><div class="coins"><i></i><span id="coinv">0</span></div><button class="btn sm pur" id="sndbtn" aria-label="Som">♪</button></div>
@@ -477,6 +484,12 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <section class="screen" id="s-ach">
   <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Conquistas</h2></div>
   <div class="wrap"><div class="tabs" id="atabs"></div><div id="abody" class="list"></div></div>
+</section>
+
+<!-- ADMIN -->
+<section class="screen" id="s-admin">
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Admin</h2></div>
+  <div class="wrap"><div class="panel admbox" id="admbody"></div></div>
 </section>
 
 <!-- RANKING -->
@@ -575,6 +588,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/s2.js"></script>
 <script src="js/xmasshop.js"></script>
 <script src="js/fort.js"></script>
+<script src="js/admin.js"></script>
 <script src="js/loader.js"></script>
 </body>
 </html>

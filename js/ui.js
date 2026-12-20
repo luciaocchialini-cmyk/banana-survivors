@@ -43,6 +43,8 @@ const UI = {
     if (name === 'xmas') XShop.render();
     if (name === 's2') S2.renderMenu();
     if (name === 'title' && typeof S2 !== 'undefined') S2.titleBtn();
+    if (name === 'title' && typeof Admin !== 'undefined') Admin.titleTag();
+    if (name === 'admin' && typeof Admin !== 'undefined') Admin.render();
     if (name === 'title') this.mode = null;
     $('hint').style.display = 'none';
     this.coins();
