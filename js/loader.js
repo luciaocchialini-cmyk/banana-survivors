@@ -142,7 +142,7 @@
   }
   requestAnimationFrame(frame);
 
-  function start() { if (!finished || closing) return; try { Audio.init(); Audio.play('level'); } catch (e) { } closing = 0.01; }
+  function start() { if (!finished || closing) return; try { Audio.init(); Audio.play('level'); } catch (e) { } closing = 0.01; try { if (window.showFort) showFort(); } catch (e) { } }
   box.addEventListener('pointerdown', start);
   window.addEventListener('keydown', function k(e) { if (finished) { start(); window.removeEventListener('keydown', k); } });
 })();
