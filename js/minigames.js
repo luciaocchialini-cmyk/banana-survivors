@@ -176,7 +176,7 @@ function startFinalChallenge(after) {
   MG.start('pista', win => {
     if (win) {
       const first = !save.season2; save.season2 = true; grantAch('final_clear'); writeSave();
-      msgBox('VOCÊ ZEROU BANANA SURVIVORS!', `<p style="font-size:20px">As 5.000 moedas são suas! O pomar está salvo.</p>${first ? '<p style="font-size:22px;color:var(--yel)"><b>TEMPORADA 2 DESBLOQUEADA!</b><br>Defenda a Árvore: 5 mundos novos onde você constrói torres para proteger a árvore de bananas.</p>' : ''}`,
+      msgBox('VOCÊ ZEROU BANANA SURVIVORS!', `<p style="font-size:20px">As 5.000 moedas são suas! O pomar está salvo.</p>${first ? '<p style="font-size:22px;color:var(--yel)"><b>Agora encare a Temporada 2!</b><br>Defenda a Árvore: 5 mundos onde você constrói torres para proteger a árvore de bananas.</p>' : ''}`,
         [[first ? 'Ir para a Temporada 2' : 'Menu', 'grn', () => { G = null; STATE = 'menu'; UI.go(first ? 's2' : 'title'); }]]);
       Audio.play('evolve');
     } else if (after) after(false);

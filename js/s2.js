@@ -89,7 +89,7 @@ const S2 = {
   towerOk(k, wi) { return TD_TOWERS[k].unlock <= wi; },
 
   // ---------- menus ----------
-  titleBtn() { const b = $('s2btn'); if (!b) return; b.textContent = save.season2 ? '🌳 Temporada 2' : '🔒 Temporada 2'; b.classList.toggle('locked', !save.season2); },
+  titleBtn() { const b = $('s2btn'); if (!b) return; b.textContent = '🌳 Temporada 2'; b.classList.remove('locked'); }, // liberada para todo mundo
   renderMenu() {
     const pr = this.prog(); if (!this.gunOk(pr.gun)) pr.gun = 'pistola';
     $('s2hero').src = this.heroSprite().c.toDataURL();
@@ -665,7 +665,7 @@ $('tdpanel').addEventListener('pointerdown', e => {
 });
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-s2a],[data-s2gun],#s2btn'); if (!t) return;
-  if (t.id === 's2btn') { Audio.init(); Audio.play('click'); if (save.season2) UI.go('s2'); else msgBox('TEMPORADA 2 BLOQUEADA', '<p style="font-size:18px">Para entrar na <b>Temporada 2 · Defenda a Árvore</b> você precisa zerar a Temporada 1:</p><p>1. Derrote o <b>Dragão Vulcânico</b> no Vulcão Infernal.<br>2. Vença o <b>Desafio Final</b>: junte 5.000 moedas na pista sem morrer para as bombas.</p>', [['Entendi', 'grn']]); return; }
+  if (t.id === 's2btn') { Audio.init(); Audio.play('click'); UI.go('s2'); return; }
   if (t.dataset.s2gun) { if (!S2.gunOk(t.dataset.s2gun)) return; S2.prog().gun = t.dataset.s2gun; writeSave(); Audio.play('pick'); S2.renderMenu(); return; }
   if (t.dataset.s2a != null) { Audio.play('click'); S2.start(+t.dataset.s2a); }
 });
