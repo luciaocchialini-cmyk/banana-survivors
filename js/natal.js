@@ -24,9 +24,9 @@
   const oBack = drawAccBack;
   drawAccBack = function (ctx, H, acc, lw) {
     if (acc === 'xstar') {
-      const g = ctx.createRadialGradient(0, -0.62 * H, 0, 0, -0.62 * H, 0.55 * H);
+      const g = ctx.createRadialGradient(0, -0.5 * H, 0, 0, -0.5 * H, 0.42 * H);
       g.addColorStop(0, 'rgba(255,230,90,0.85)'); g.addColorStop(1, 'rgba(255,230,90,0)');
-      ctx.fillStyle = g; ctx.fillRect(-0.6 * H, -1.2 * H, 1.2 * H, 1.2 * H);
+      ctx.fillStyle = g; circ(ctx, 0, -0.5 * H, 0.42 * H); ctx.fill();
       return;
     }
     return oBack(ctx, H, acc, lw);
