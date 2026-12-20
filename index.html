@@ -176,10 +176,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:360px){.topbar{padding-right:150px}.topbar h2{font-size:18px}}
 #nick{flex:1;font:16px Fredoka,sans-serif;padding:10px 12px;border:3px solid var(--out);border-radius:12px;background:#170a2c;color:#fff;min-height:44px;user-select:text;-webkit-user-select:text}
 #nick:focus-visible{outline:3px solid var(--yel)}
-.rk{display:grid;grid-template-columns:44px 48px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(0,0,0,.25);border:3px solid var(--out);border-radius:14px;padding:6px 12px}
+.rk{display:grid;grid-template-columns:44px 48px minmax(0,1fr) auto 48px;gap:10px;align-items:center;background:rgba(0,0,0,.25);border:3px solid var(--out);border-radius:14px;padding:6px 12px}
 .rk.me{outline:3px solid var(--yel)}.rk .pos{font-family:"Lilita One";font-size:24px;text-align:center;color:var(--yel)}
 .rk.p1 .pos{color:#ffd21f}.rk.p2 .pos{color:#d8e0f0}.rk.p3 .pos{color:#e8a060}
-.rk img{width:48px;height:48px}.rk .sc{font-family:"Lilita One";font-size:22px;color:var(--yel);text-align:right}
+.rk img{width:48px;height:48px}.rk .rkshare{width:48px;padding:0;font-size:20px}.rk .rkt{display:none}
+@media (max-width:560px){.rk{grid-template-columns:30px 40px minmax(0,1fr) auto;gap:7px;padding:6px 8px}.rk img{width:40px;height:40px}.rk .pos{font-size:19px}.rk .sc{font-size:18px}.rk .rkshare{grid-column:1/-1;width:100%;min-height:38px;font-size:15px}.rk .rkshare .rkt{display:inline}}.rk .sc{font-family:"Lilita One";font-size:22px;color:var(--yel);text-align:right}
 .rk .nm{font-family:"Lilita One";font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 .cloudbox{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:4}
@@ -286,7 +287,6 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .card.galcard{border-color:transparent!important;background:linear-gradient(#2a1a6a,#120a3a) padding-box,linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0,#ff6bff) border-box;background-size:100% 100%,300% 100%;animation:galx 3s linear infinite}
 .tag.galtag{background:linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0)!important;background-size:200% 100%!important;animation:galx 2s linear infinite;color:var(--out)}
 @media(max-width:600px){#s-xmas .topbar{padding-right:178px!important}#s-xmas .topbar h2{font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
-@media(max-width:600px){.nm{display:none}}
 #loader{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:#22104a;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #ldc{position:absolute;inset:0;width:100%;height:100%;display:block}
 #loader .ldlogo{position:relative;margin-top:max(5vh,24px);padding:10px 34px 14px;background:linear-gradient(180deg,#7a3ad0,#4a1a96);border:6px solid var(--out);border-radius:26px;box-shadow:0 0 0 5px var(--yel),0 0 0 11px var(--out),0 14px 0 6px rgba(0,0,0,.35);text-align:center;animation:ldbob 1.6s ease-in-out infinite;transform-origin:50% 100%}
@@ -400,11 +400,11 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 20/12 · 4</div>
+  <div id="ver">versão 20/12 · 5</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
-    <button class="btn rankb" data-go="rank">Ranking</button>
+    <button class="btn rankb" data-go="rank">Recordes</button>
       <button class="btn s2b" id="s2btn">🔒 Temporada 2</button>
     <button class="btn pur" data-go="chars">Personagens</button>
     <button class="btn pur" data-go="worlds">Mundos</button>
@@ -464,12 +464,11 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 
 <!-- RANKING -->
 <section class="screen" id="s-rank">
-  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Ranking</h2></div>
+  <div class="topbar"><button class="btn back pur" data-go="title" aria-label="Voltar">‹</button><h2>Recordes</h2></div>
   <div class="wrap" style="max-width:820px">
-    <div class="panel" style="margin-bottom:14px"><label for="nick" class="lil" style="color:var(--yel);font-size:18px">Seu apelido no ranking</label>
+    <div class="panel" style="margin-bottom:14px"><label for="nick" class="lil" style="color:var(--yel);font-size:18px">Seu nome (aparece quando você compartilha)</label>
       <div class="row" style="margin-top:6px"><input id="nick" maxlength="16" placeholder="Ex.: Rei da Casca" autocomplete="off"><button class="btn sm grn" id="nicksave">Salvar</button></div>
       <p class="muted" id="rankinfo" style="margin:6px 0 0"></p></div>
-    <div class="tabs" id="rtabs"></div>
     <div id="rbody" class="list"></div>
     <div style="height:90px"></div>
   </div>
@@ -516,7 +515,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <div class="modal" id="m-chest"><div class="panel"><h2 class="mtitle">BAÚ!</h2><div class="choices" id="chestlist"></div><button class="btn grn" id="chestok">Pegar tudo</button></div></div>
 <div class="modal" id="m-pause"><div class="panel"><h2 class="mtitle">PAUSA</h2><div id="pinfo"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn grn" id="resume">Continuar</button><button class="btn pur" id="psnd">Som</button><button class="btn red" id="quit">Encerrar partida</button></div></div></div>
 <div class="modal" id="m-victory"><div class="panel"><h2 class="mtitle">MUNDO CONCLUÍDO!</h2><p id="vtext"></p><div class="row" style="justify-content:center"><button class="btn grn" id="vexit">Coletar recompensas</button><button class="btn pur" id="vinf">Modo Infinito</button></div><p class="muted">No Modo Infinito as hordas não param e um chefão secreto aparece.</p><button class="btn red" id="vfinal" style="display:none;margin-top:8px;font-size:22px">🏁 DESAFIO FINAL</button><p class="muted" id="vfinaltxt" style="display:none">Uma pista de 5 minutos: junte 5.000 moedas e fuja das bombas para zerar o jogo!</p></div></div>
-<div class="modal" id="m-result"><div class="panel"><h2 class="mtitle" id="rtitle"></h2><div class="reslist" id="rlist"></div><div id="rextra"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn grn" id="again">Jogar de novo</button><button class="btn pur" id="tomenu">Menu</button></div></div></div>
+<div class="modal" id="m-result"><div class="panel"><h2 class="mtitle" id="rtitle"></h2><div class="reslist" id="rlist"></div><div id="rextra"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="rshare">📤 Compartilhar pontuação</button><button class="btn grn" id="again">Jogar de novo</button><button class="btn pur" id="tomenu">Menu</button></div></div></div>
 <div class="modal" id="unlock"><div class="panel"><div class="rays"></div><h2 class="mtitle" style="position:relative">NOVA BANANA!</h2><img id="unimg" alt=""><div id="unbonus" class="box" style="position:relative;display:none;align-items:center;gap:10px;justify-content:center;background:rgba(125,255,74,.18);border-color:var(--grn)"><img id="unbimg" alt="" style="width:48px;height:48px;animation:none"><b id="unbtxt" style="color:var(--grn)"></b></div><h3 id="unname" style="position:relative;font-size:28px;color:var(--yel)"></h3><p id="undesc" style="position:relative"></p><button class="btn grn" id="unok" style="position:relative">Incrível!</button></div></div>
 <div class="modal" id="m-msg"><div class="panel" style="width:min(520px,100%)"><h2 class="mtitle" id="msgt"></h2><div id="msgb"></div><div class="row" id="msgbtns" style="justify-content:center;margin-top:10px"></div></div></div>
 <div class="modal" id="m-perk"><div class="panel"><h2 class="mtitle" id="perkt">ONDA CONCLUÍDA!</h2><p id="perks">Escolha uma melhoria</p><div class="choices" id="perklist"></div></div></div>
@@ -553,6 +552,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/render.js"></script>
 <script src="js/towers.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/share.js"></script>
 <script src="js/rank.js"></script>
 <script src="js/minigames.js"></script>
 <script src="js/s2.js"></script>

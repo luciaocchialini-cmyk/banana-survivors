@@ -1,43 +1,29 @@
-// BANANA SURVIVORS — placar / ranking (global compartilhado + recordes locais)
+// BANANA SURVIVORS — recordes pessoais + compartilhar pontuação + conta na nuvem (só dentro do Claude)
 'use strict';
 
 const DIFF_SHORT = ['Normal', 'Difícil', 'Pesadelo'];
 const Rank = {
-  tab: 'global', db: null, uid: null, rows: null, state: 'loading', pending: null, writeErr: false,
+  db: null, uid: null, state: 'loading',
   nick() { return (save.nick || '').trim() || 'Banana Anônima'; },
   async init() {
-    const timer = setTimeout(() => { if (this.state === 'loading') { this.state = 'off'; this.render(); } }, 10000);
+    const timer = setTimeout(() => { if (this.state === 'loading') { this.state = 'off'; this.cloudInfo(); } }, 10000);
     try {
-      const c = window.claude; if (!c || !c.use) { this.state = 'off'; return; }
+      const c = window.claude; if (!c || !c.use) { this.state = 'off'; clearTimeout(timer); this.cloudInfo(); return; }
       const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
-      if (!db || !user) { this.state = 'off'; clearTimeout(timer); this.render(); return; }
+      clearTimeout(timer);
+      if (!db || !user) { this.state = 'off'; this.cloudInfo(); return; }
       this.db = db; this.uid = await user.id();
-      if (!this.uid) { this.state = 'off'; clearTimeout(timer); this.render(); return; }
-      db.collection('scores').orderBy('score', 'desc').limit(50).onSnapshot(snap => {
-        clearTimeout(timer); this.state = 'on';
-        this.rows = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-        this.render();
-      }, () => { clearTimeout(timer); this.state = 'off'; this.render(); });
-      if (this.pending) this.submit(this.pending);
+      if (!this.uid) { this.db = null; this.state = 'off'; this.cloudInfo(); return; }
+      this.state = 'on';
       this.cloudLoad = this.loadCloud();
-    } catch (e) { clearTimeout(timer); this.state = 'off'; this.render(); }
+    } catch (e) { clearTimeout(timer); this.state = 'off'; this.cloudInfo(); }
   },
-  async submit(e) {
-    if (!this.db || !this.uid) { this.pending = e; return; }
-    this.pending = null;
-    try {
-      const ref = this.db.doc('scores/' + this.uid), snap = await ref.get(), cur = snap.exists ? snap.data() : null;
-      if (cur && cur.score >= e.score) { if (cur.nick !== this.nick()) await ref.update({ nick: this.nick() }); return; }
-      await ref.set({ nick: this.nick(), score: e.score, char: e.char, world: e.world, diff: e.diff, time: e.time, kills: e.kills, level: e.level, at: e.at });
-      this.writeErr = false;
-    } catch (err) { this.writeErr = true; this.render(); }
-  },
-  async saveNick() {
+  submit() { }, // ranking global removido: os recordes ficam só no aparelho
+  saveNick() {
     const v = $('nick').value.trim().slice(0, 16);
-    save.nick = v; writeSave(); Audio.play('buy'); UI.toast('Apelido salvo', v || 'Banana Anônima');
-    if (!this.db || !this.uid) return;
-    try { const ref = this.db.doc('scores/' + this.uid), snap = await ref.get(); if (snap.exists) await ref.update({ nick: this.nick() }); else if (save.ranking && save.ranking[0]) await this.submit(save.ranking[0]); }
-    catch (err) { this.writeErr = true; this.render(); }
+    save.nick = v; writeSave(); Audio.play('buy'); UI.toast('Nome salvo', v || 'Banana Anônima');
+    if (save.cloud) this.autoCloud();
+    this.render();
   },
   // ---------- conta salva na nuvem ----------
   cloudRef() { return this.db.doc('data/users/' + this.uid + '/save'); },
@@ -86,35 +72,26 @@ const Rank = {
   },
   cloudInfo() {
     const el = $('cloudinfo'); if (!el) return;
-    if (!this.db || !this.uid) { el.textContent = this.state === 'loading' ? 'Conectando...' : 'Salvar na nuvem indisponível aqui'; return; }
+    const box = el.parentNode; box.style.display = (this.db && this.uid) ? '' : 'none';
+    if (!this.db || !this.uid) return;
     if (this.cloudState === 'err') { el.textContent = 'Erro ao salvar. Toque para tentar de novo.'; return; }
     if (save.cloud) { const d = new Date(save.savedAt || Date.now()); el.textContent = 'Conta salva · ' + d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); return; }
     el.textContent = 'Toque em Salvar para guardar sua conta';
   },
-  row(i, e, me) {
+  row(i, e) {
     const ch = CH_BY_ID[e.char] || CH_BY_ID.classica, w = WORLDS[(e.world || 1) - 1];
-    const name = e.nick != null ? e.nick : ch.name;
-    return `<div class="rk ${me ? 'me' : ''} p${i + 1}"><div class="pos">${i + 1}º</div><img src="${charPortrait(ch.id)}" alt=""><div><div class="nm">${esc(name)}</div><div class="muted">${esc(w ? w.short : '')} · ${esc(DIFF_SHORT[e.diff] || '')} · ${fmtT(e.time || 0)} · NV ${esc(e.level || 0)} · ${fmtN(e.kills || 0)} abates${e.won ? ' · vitória' : ''}</div></div><div class="sc">${fmtN(e.score || 0)}</div></div>`;
+    return `<div class="rk p${i + 1}"><div class="pos">${i + 1}º</div><img src="${charPortrait(ch.id)}" alt=""><div><div class="nm">${esc(ch.name)}</div><div class="muted">${esc(w ? w.short : '')} · ${esc(DIFF_SHORT[e.diff] || '')} · ${fmtT(e.time || 0)} · NV ${esc(e.level || 0)} · ${fmtN(e.kills || 0)} abates${e.won ? ' · vitória' : ''}</div></div><div class="sc">${fmtN(e.score || 0)}</div><button class="btn sm grn rkshare" data-share="${i}" aria-label="Compartilhar esta pontuação">📤<span class="rkt"> Compartilhar</span></button></div>`;
   },
   render() {
     if (UI.screen !== 'rank') return;
     this.cloudInfo();
     const n = $('nick'); if (document.activeElement !== n) n.value = save.nick || '';
-    $('rtabs').innerHTML = [['global', 'Ranking global'], ['local', 'Meus recordes']].map(([k, t]) => `<button class="tab ${this.tab === k ? 'on' : ''}" data-rtab="${k}">${t}</button>`).join('');
-    const info = $('rankinfo');
-    if (this.tab === 'global') {
-      if (this.state === 'loading') { info.textContent = 'Carregando o ranking...'; $('rbody').innerHTML = ''; return; }
-      if (this.state === 'off') { info.textContent = 'O ranking global não está disponível aqui. Seus recordes continuam salvos em "Meus recordes".'; $('rbody').innerHTML = ''; return; }
-      info.textContent = this.writeErr ? 'Seu recorde não pôde ser enviado ao ranking global (talvez você só tenha permissão de visualização).' : 'Seu melhor resultado entra no ranking global ao fim de cada partida.';
-      $('rbody').innerHTML = this.rows.length ? this.rows.map((r, i) => this.row(i, r, r.id === this.uid)).join('') : '<p>Ninguém pontuou ainda. Seja a primeira banana do ranking!</p>';
-    } else {
-      info.textContent = 'Suas 20 melhores partidas neste aparelho.';
-      const list = save.ranking || [];
-      $('rbody').innerHTML = list.length ? list.map((r, i) => this.row(i, Object.assign({}, r, { nick: CH_BY_ID[r.char]?.name || 'Banana' }), false)).join('') : '<p>Jogue uma partida para aparecer aqui.</p>';
-    }
+    const list = save.ranking || [];
+    $('rankinfo').textContent = list.length ? 'Suas 20 melhores partidas neste aparelho. Toque em 📤 para desafiar um amigo!' : 'Suas melhores partidas aparecem aqui.';
+    $('rbody').innerHTML = list.length ? list.map((r, i) => this.row(i, r)).join('') : '<p>Jogue uma partida para aparecer aqui.</p>';
   },
 };
-document.addEventListener('click', e => { const t = e.target.closest('[data-rtab]'); if (t) { Rank.tab = t.dataset.rtab; Audio.play('click'); Rank.render(); } });
+document.addEventListener('click', e => { const t = e.target.closest('[data-share]'); if (t) { const r = (save.ranking || [])[+t.dataset.share]; if (r) shareScore(r); } });
 $('nicksave').onclick = () => Rank.saveNick();
 $('cloudsave').onclick = () => Rank.saveCloud();
 $('nick').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') Rank.saveNick(); });

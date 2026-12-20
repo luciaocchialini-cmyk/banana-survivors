@@ -1204,7 +1204,7 @@ function endRun(reason) {
   const newBest = pos === 1;
   writeSave();
   if (typeof Rank !== 'undefined') Rank.submit(entry);
-  G.result = { reason, won, earned, time: G.time, kills: G.kills, level: G.level, coinsRaw: G.coins, dmg: G.stats.dmg, score, pos, newBest };
+  G.result = { reason, won, earned, time: G.time, kills: G.kills, level: G.level, coinsRaw: G.coins, dmg: G.stats.dmg, score, pos, newBest, entry };
   STATE = 'over'; Audio.stopMusic(); if (won) Audio.play('win');
   UI.showResult(G.result);
 }

@@ -238,8 +238,9 @@ const UI = {
     $('rtitle').style.color = r.won ? 'var(--yel)' : '#ff8a9a';
     $('rlist').innerHTML = `<div>Tempo<b>${fmtT(r.time)}</b></div><div>Nível<b>${r.level}</b></div><div>Inimigos<b>${fmtN(r.kills)}</b></div><div>Dano total<b>${fmtN(r.dmg)}</b></div><div>Moedas ganhas<b>+${fmtN(r.earned)}</b></div>`;
     const tips = ['Compre Melhorias permanentes com suas moedas.', 'Armas no nível 8 + o item certo evoluem!', 'Duas armas evoluídas podem virar uma Fusão Lendária.', 'Mini-chefões deixam baús com evoluções.', 'Eventos aleatórios trazem baús secretos e hordas douradas.', 'O Modo Infinito revela chefões secretos.'];
-    $('rlist').insertAdjacentHTML('afterbegin', `<div style="grid-column:1/-1;text-align:center;border-color:var(--yel)">Pontuação${r.newBest ? ' · NOVO RECORDE!' : ''}<b style="font-size:40px">${fmtN(r.score)}</b><span class="muted">${r.pos ? r.pos + 'º no seu ranking' : ''}</span></div>`);
+    $('rlist').insertAdjacentHTML('afterbegin', `<div style="grid-column:1/-1;text-align:center;border-color:var(--yel)">Pontuação${r.newBest ? ' · NOVO RECORDE!' : ''}<b style="font-size:40px">${fmtN(r.score)}</b><span class="muted">${r.pos ? r.pos + 'º nos seus recordes' : ''}</span></div>`);
     $('rextra').innerHTML = `<p class="muted">Dica: ${tips[(Math.random() * tips.length) | 0]}</p>`;
+    const rs = $('rshare'); rs.style.display = r.entry ? '' : 'none'; rs.onclick = () => { if (r.entry) shareScore(r.entry); };
     $('m-result').classList.add('on'); this.coins();
   },
   banner(t, s, col, small) {
