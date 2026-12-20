@@ -8,6 +8,13 @@ const TK_QUAL = [
   { n: 'Ouro', c: '#ffd21f', i: '🥇' }, { n: 'Diamante', c: '#7fe8ff', i: '💎' },
 ];
 const TK_COMBO_W = [30, 25, 18, 12, 8, 5, 2]; // chance base de ×1 … ×7
+// evento de Natal: tokens só até 30/12 (inclusive), no máximo 3 caixas por dia
+const TK_END = new Date(2026, 11, 31, 0, 0, 0).getTime(), TK_DAY_MAX = 3;
+function tkNow() { return Tok.now ? Tok.now() : Date.now(); }
+function tkEvent() { return tkNow() < TK_END; }
+function tkToday() { const d = new Date(tkNow()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function tkUsed() { const t = save.tkDay; return t && t.d === tkToday() ? t.n : 0; }
+function tkLeft() { return Math.max(0, TK_DAY_MAX - tkUsed()); }
 
 // ---------- elementos e poderes das evoluções ----------
 const TK_EL = {
@@ -124,6 +131,7 @@ const Tok = {
   Evo.buy = function (id) {
     const D = EVOS[id]; if (!D || !D.token) return oBuy.call(this, id);
     const lv = evoLvl(id); if (lv >= 3 || !save.chars[id]) return;
+    if (!tkEvent()) { UI.toast('Evento encerrado', 'Os tokens eram só do evento de Natal (até 30/12).'); return; }
     if (Tok.get() < TOKEN_EVO) { UI.toast('Tokens insuficientes', 'Faltam ' + fmtN(TOKEN_EVO - Tok.get()) + ' 💠. Jogue partidas para ganhar mais!'); return; }
     save.tokens -= TOKEN_EVO; save.evo = save.evo || {}; save.evo[id] = lv + 1; writeSave();
     delete PORTRAIT[id]; Audio.play('evolve'); UI.coins();
@@ -135,18 +143,23 @@ const Tok = {
   Evo.box = function (id) {
     const D = EVOS[id]; if (!D || !D.token) return oBox.call(this, id);
     const lv = evoLvl(id), own = save.chars[id], t = Tok.get();
+    if (!tkEvent()) {
+      if (!lv) return '';
+      const got = D.stages.slice(0, lv).map((s, i) => `<div class="evor done"><div><b>${'★'.repeat(i + 1)} ${esc(s.name)}</b><br><small><b>${esc(s.power)}:</b> ${esc(s.desc)}</small></div><b style="font-size:22px;flex:none">✅</b></div>`).join('');
+      return `<div class="box evobox" style="border-color:${D.col}"><b>✨ Evoluções (${lv}/3)</b> <small class="muted">🎄 conquistadas no evento de Natal</small>${got}</div>`;
+    }
     const rows = D.stages.map((s, i) => {
       const done = lv > i, next = lv === i;
       const btn = done ? '<b style="font-size:22px;flex:none" title="Liberada">✅</b>' : next && own ? `<button class="btn sm grn" data-evo="${id}" ${t < TOKEN_EVO ? 'disabled' : ''}>Evoluir · 💠 ${TOKEN_EVO}</button>` : `<span class="muted">🔒 💠 ${TOKEN_EVO}</span>`;
       return `<div class="evor ${done ? 'done' : ''}"><div><b>${'★'.repeat(i + 1)} ${esc(s.name)}</b><br><small><b>${esc(s.power)}:</b> ${esc(s.desc)}</small></div>${btn}</div>`;
     }).join('');
-    return `<div class="box evobox" style="border-color:${D.col}"><b>✨ Evoluções (${lv}/3)</b> <small class="muted">com tokens · você tem 💠 ${fmtN(t)}</small>${rows}${own ? '' : '<small class="muted">Libere a banana primeiro para poder evoluir.</small>'}</div>`;
+    return `<div class="box evobox" style="border-color:${D.col}"><b>✨ Evoluções (${lv}/3)</b> <small class="muted">com tokens · você tem 💠 ${fmtN(t)}</small><div class="tkev">🎄 Só no evento de Natal, até 30/12! Depois, as evoluções ficam só com quem pegou.</div>${rows}${own ? '' : '<small class="muted">Libere a banana primeiro para poder evoluir.</small>'}</div>`;
   };
   // contador de tokens no canto
   const corner = $('corner');
   if (corner) corner.insertAdjacentHTML('afterbegin', '<div class="coins tkpill" title="Tokens: use para evoluir as bananas"><b>💠</b><span id="tokv">0</span></div>');
   const oCoins = UI.coins;
-  UI.coins = function () { oCoins.call(this); const t = $('tokv'); if (t) t.textContent = fmtN(Tok.get()); };
+  UI.coins = function () { oCoins.call(this); const t = $('tokv'); if (t) { t.textContent = fmtN(Tok.get()); t.parentNode.style.display = tkEvent() ? '' : 'none'; } };
   UI.coins();
   // admin
   if (typeof Admin !== 'undefined' && Admin.grantAll) {
@@ -160,8 +173,14 @@ const TkBox = {
   queue: [],
   // stars 0–3 e quality 0–3 (Bronze…Diamante)
   offer(mode, stars, quality) {
+    if (!tkEvent()) return; // evento acabou: não existem mais tokens
     stars = Math.max(0, Math.min(3, stars | 0)); quality = Math.max(0, Math.min(3, quality | 0));
-    this.queue.push({ mode, stars, quality }); if (!this.cur) setTimeout(() => this.next(), 1300);
+    let idx = 0;
+    if (stars > 0) {
+      if (!tkLeft()) { setTimeout(() => UI.toast('🎁 Caixas de hoje acabaram', 'Você já pegou as 3 caixas de hoje. Volte amanhã!'), 1300); return; }
+      save.tkDay = { d: tkToday(), n: tkUsed() + 1 }; idx = save.tkDay.n; writeSave();
+    }
+    this.queue.push({ mode, stars, quality, idx }); if (!this.cur) setTimeout(() => this.next(), 1300);
   },
   next() {
     const o = this.queue.shift(); this.cur = o || null; if (!o) return;
@@ -170,7 +189,7 @@ const TkBox = {
     const cells = [1, 2, 3, 4, 5, 6, 7].map(k => `<div class="tkc" data-k="${k}">×${k}</div>`).join('');
     const ok = o.stars > 0;
     el.innerHTML = `<div class="tkin">
-      <h2>🎁 CAIXA FINAL</h2><div class="muted">${esc(o.mode)}</div>
+      <h2>🎁 CAIXA FINAL</h2><div class="muted">${esc(o.mode)}</div>${o.idx ? `<div class="tkday">Caixa ${o.idx} de ${TK_DAY_MAX} de hoje · 🎄 evento até 30/12</div>` : ''}
       <div class="tkrow"><div><small>Estrelas</small><div>${starsH}</div></div>
         <div><small>Qualidade</small><div class="tkq" style="color:${Q.c}">${Q.i} ${Q.n}</div></div></div>
       ${ok ? `<div class="tkbase">💠 ${TOKEN_BASE} tokens</div><div class="tkreel">${cells}</div>
