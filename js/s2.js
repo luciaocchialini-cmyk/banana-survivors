@@ -63,8 +63,14 @@ const TD_TOWERS = {
   fazenda: { name: 'Plantação de Moedas', short: 'Plantação', icon: 'clover', col: '#7dff4a', desc: 'Dá moedas no fim de cada onda.', cost: [90, 100, 160], farm: [22, 38, 60], unlock: 1 },
   raio: { name: 'Torre Elétrica', short: 'Elétrica', icon: 'bolt', col: '#7fe8ff', desc: 'Raio que pula entre 3 monstros.', cost: [140, 150, 240], range: 225, cd: 1.25, dmg: 20, chain: 3, unlock: 2 },
   laser: { name: 'Laser Tropical', short: 'Laser', icon: 'laser', col: '#ff4fd8', desc: 'Raio longo que atravessa todos.', cost: [180, 180, 280], range: 340, cd: 2.0, dmg: 50, beam: true, unlock: 3 },
+  ima: { name: 'Ímã Empurrador', short: 'Ímã', icon: 'magnet', col: '#ff5a5a', desc: 'Empurra os monstros para longe da árvore.', cost: [70, 80, 130], range: 190, cd: 2.6, dmg: 5, unlock: 0 },
+  veneno: { name: 'Torre de Veneno', short: 'Veneno', icon: 'drop', col: '#8aff3a', desc: 'Nuvem de veneno que machuca aos poucos.', cost: [110, 110, 180], range: 215, cd: 1.4, dmg: 7, splash: 70, unlock: 1 },
+  cura: { name: 'Fonte de Cura', short: 'Cura', icon: 'heart', col: '#ff4f7a', desc: 'Cura a árvore durante as ondas.', cost: [120, 130, 200], heal: [3, 5, 8], unlock: 1 },
+  sino: { name: 'Sino Atordoante', short: 'Sino', icon: 'bell', col: '#ffc83a', desc: 'BLÉM! Deixa os monstros tontos e parados.', cost: [130, 140, 220], range: 200, cd: 4.5, dmg: 4, unlock: 2 },
+  sniper: { name: 'Torre Sniper', short: 'Sniper', icon: 'scope', col: '#e8e8ff', desc: 'Tiro gigante no monstro mais forte, de muito longe.', cost: [160, 170, 260], range: 520, cd: 2.4, dmg: 75, unlock: 2 },
+  meteoro: { name: 'Torre de Meteoros', short: 'Meteoro', icon: 'meteor', col: '#ff7a1a', desc: 'Chama um meteoro que explode tudo em volta.', cost: [200, 200, 300], range: 430, cd: 4.2, dmg: 85, splash: 115, unlock: 3 },
 };
-const TD_ORDER = ['atira', 'coco', 'gelo', 'fazenda', 'raio', 'laser'];
+const TD_ORDER = ['atira', 'coco', 'gelo', 'ima', 'fazenda', 'veneno', 'cura', 'raio', 'sino', 'sniper', 'laser', 'meteoro'];
 const TD_GUN_UNLOCK = { pistola: -1, escopeta: 0, metralhadora: 1, bazuca: 2, laser: 3 }; // vencer o mundo N libera a arma
 const TD_WAVES = 8; // a última onda é a do chefão
 
@@ -93,7 +99,7 @@ const S2 = {
   renderMenu() {
     const pr = this.prog(); if (!this.gunOk(pr.gun)) pr.gun = 'pistola';
     $('s2hero').src = this.heroSprite().c.toDataURL();
-    $('s2ctrl').textContent = IS_TOUCH ? 'Controles: arraste o dedo para andar. Pare em cima de um círculo ✚ para construir. Sua banana atira sozinha.' : 'Controles: WASD ou setas para andar. Pare em cima de um círculo ✚ e use os botões (ou as teclas 1 a 6) para construir. Sua banana atira sozinha.';
+    $('s2ctrl').textContent = IS_TOUCH ? 'Controles: arraste o dedo para andar. Pare em cima de um círculo ✚ para construir. Sua banana atira sozinha.' : 'Controles: WASD ou setas para andar. Pare em cima de um círculo ✚ e use os botões (ou as teclas 1 a 0) para construir. Sua banana atira sozinha.';
     $('s2guns').innerHTML = Object.keys(S2_GUNS).map(k => {
       const G2 = S2_GUNS[k], ok = this.gunOk(k), u = TD_GUN_UNLOCK[k];
       const why = ok ? '' : XMAS_GUNS[k] ? 'Lojinha de Natal' : 'Vença o mundo ' + (u + 1);
@@ -133,7 +139,7 @@ const S2 = {
       wi, W, AW, AH, t: 0, wave: 0, phase: 'build', breakT: 25, toSpawn: 0, spawnT: 0, coins: 180 + wi * 50, earned: 0, kills: 0, obs, pads, gates, active: [],
       tree: { x: cx, y: cy, r: 62, hp: treeMax, max: treeMax, fl: 0, sway: 0 },
       p: { x: cx, y: cy + 120, hearts: 5, maxHearts: 5, inv: 0, ko: 0, spd: 250, dmg: 1, fire: 0, aim: -Math.PI / 2, gun, shield: 0, shieldMax: 0, magnet: 110, walk: 0, kick: 0 },
-      en: [], bul: [], eb: [], lat: [], picks: [], parts: [], texts: [], beams: [], boss: null, shake: 0, banner: null, cam: { x: cx, y: cy + 60 },
+      en: [], bul: [], eb: [], lat: [], picks: [], parts: [], texts: [], beams: [], warns: [], boss: null, shake: 0, banner: null, cam: { x: cx, y: cy + 60 },
       onPad: null, nearTree: false, bossDone: false,
     };
     const g = this.g, P = g.p;
@@ -231,7 +237,7 @@ const S2 = {
     if (pd && !pd.t) {
       h = '<div class="tdt">Construir torre</div><div class="tdgrid">' + TD_ORDER.map((k, i) => {
         const T = TD_TOWERS[k], ok = this.towerOk(k, g.wi), can = ok && g.coins >= T.cost[0];
-        return `<button class="tdb ${can ? '' : 'no'}" data-td="${k}" ${ok ? '' : 'disabled'} title="${esc(T.desc)}"><img src="${iconURL(T.icon, T.col, 48)}" alt=""><b>${esc(T.short)}</b><span>${ok ? '🪙 ' + T.cost[0] : '🔒 Mundo ' + (T.unlock + 1)}</span>${IS_TOUCH ? '' : `<i>${i + 1}</i>`}</button>`;
+        return `<button class="tdb ${can ? '' : 'no'}" data-td="${k}" ${ok ? '' : 'disabled'} title="${esc(T.desc)}"><img src="${iconURL(T.icon, T.col, 48)}" alt=""><b>${esc(T.short)}</b><span>${ok ? '🪙 ' + T.cost[0] : '🔒 Mundo ' + (T.unlock + 1)}</span>${IS_TOUCH || i > 9 ? '' : `<i>${(i + 1) % 10}</i>`}</button>`;
       }).join('') + '</div>';
     } else if (pd && pd.t) {
       const T = TD_TOWERS[pd.t.k], lv = pd.t.lv, up = lv < 3 ? T.cost[lv] : 0, back = Math.round(pd.t.spent * 0.6);
@@ -322,6 +328,7 @@ const S2 = {
     for (const q of g.parts) { q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.92; q.vy *= 0.92; q.t -= dt; } g.parts = g.parts.filter(q => q.t > 0);
     for (const q of g.texts) { q.y -= 40 * dt; q.t -= dt; } g.texts = g.texts.filter(q => q.t > 0);
     for (const b of g.beams) b.t -= dt; g.beams = g.beams.filter(b => b.t > 0);
+    for (const w of g.warns) w.t -= dt; g.warns = g.warns.filter(w => w.t > 0);
     g.shake = Math.max(0, g.shake - dt * 40); tr.fl = Math.max(0, tr.fl - dt); tr.sway += dt;
     if (g.banner) { g.banner.life -= dt; if (g.banner.life <= 0) g.banner = null; }
     const fx = p.ko > 0 ? tr.x : p.x, fy = p.ko > 0 ? tr.y : p.y;
@@ -329,6 +336,8 @@ const S2 = {
     { const z = this.zoom(), hw = VW / 2 / z, hh = VH / 2 / z, pad = 60; g.cam.x = hw * 2 > g.AW + pad * 2 ? g.AW / 2 : Math.max(hw - pad, Math.min(g.AW - hw + pad, g.cam.x)); g.cam.y = hh * 2 > g.AH + pad * 2 ? g.AH / 2 : Math.max(hh - pad - 40, Math.min(g.AH - hh + pad, g.cam.y)); }
   },
   push(a, x, y, m) { const dx = a.x - x, dy = a.y - y, d = Math.hypot(dx, dy); if (d < m && d > 0) { a.x = x + dx / d * m; a.y = y + dy / d * m; } },
+  strongest(x, y, R) { let b = null, bh = -1; for (const e of this.g.en) { if (e.spawnIn > 0 || e.hp <= 0) continue; if (Math.hypot(e.x - x, e.y - y) - e.r > R) continue; const h = e.hp + (e.def.kind === 'boss' ? 1e6 : 0); if (h > bh) { bh = h; b = e; } } return b; },
+  randomIn(x, y, R) { const l = this.g.en.filter(e => e.spawnIn <= 0 && e.hp > 0 && Math.hypot(e.x - x, e.y - y) - e.r < R); return l.length ? l[(Math.random() * l.length) | 0] : null; },
   nearest(x, y, R, skip) { let b = null, bd = R; for (const e of this.g.en) { if (e.spawnIn > 0 || e.hp <= 0 || (skip && skip.has(e))) continue; const d = Math.hypot(e.x - x, e.y - y) - e.r; if (d < bd) { bd = d; b = e; } } return b; },
   shoot() {
     const g = this.g, p = g.p, G2 = S2_GUNS[p.gun];
@@ -344,15 +353,21 @@ const S2 = {
     const g = this.g;
     for (const pd of g.pads) {
       const t = pd.t; if (!t) continue; const T = TD_TOWERS[t.k]; t.kick = Math.max(0, t.kick - dt * 5);
+      if (T.heal) { if (g.phase === 'wave' && g.tree.hp < g.tree.max) { t.cd -= dt; if (t.cd <= 0) { t.cd = 5; t.kick = 1; const h = T.heal[t.lv - 1]; g.tree.hp = Math.min(g.tree.max, g.tree.hp + h); this.text(g.tree.x, g.tree.y - 120, '+' + h + ' ♥', '#ff4f7a', 1); for (let i = 0; i < 6; i++) this.part(pd.x + (Math.random() - 0.5) * 30, pd.y - 50, (g.tree.x - pd.x) * 1.2, (g.tree.y - 60 - pd.y) * 1.2, 0.7, 7, '#ff4f7a'); } } continue; }
       if (T.farm) continue;
       t.cd -= dt; if (t.cd > 0) continue;
-      const S = this.tstat(t), e = this.nearest(pd.x, pd.y, S.range); if (!e) { t.cd = 0.15; continue; }
+      const S = this.tstat(t), e = t.k === 'sniper' ? this.strongest(pd.x, pd.y, S.range) : t.k === 'meteoro' ? this.randomIn(pd.x, pd.y, S.range) : this.nearest(pd.x, pd.y, S.range); if (!e) { t.cd = 0.15; continue; }
       t.cd = S.cd; t.aim = Math.atan2(e.y - pd.y, e.x - pd.x); t.kick = 1;
       const ox = pd.x, oy = pd.y - 46;
       if (t.k === 'atira') { const a = Math.atan2(e.y - oy, e.x - ox); g.bul.push({ x: ox, y: oy, vx: Math.cos(a) * 760, vy: Math.sin(a) * 760, dmg: S.dmg, r: 6, col: T.col, pierce: t.lv >= 3 ? 1 : 0, life: 0.8, hit: new Set(), gun: 'tower' }); Audio.play('shoot'); }
       else if (t.k === 'coco') { const a = Math.atan2(e.y - oy, e.x - ox), d = Math.hypot(e.x - ox, e.y - oy); g.bul.push({ x: ox, y: oy, vx: Math.cos(a) * 520, vy: Math.sin(a) * 520, dmg: S.dmg, r: 10, col: T.col, pierce: 0, life: Math.min(0.9, d / 520 + 0.05), boom: T.splash * (1 + 0.15 * (t.lv - 1)), hit: new Set(), gun: 'coco' }); }
       else if (t.k === 'gelo') { const R = T.splash * (1 + 0.15 * (t.lv - 1)); for (const o of g.en) if (o.spawnIn <= 0 && Math.hypot(o.x - e.x, o.y - e.y) < R + o.r) { o.slowT = T.slow + 0.5 * (t.lv - 1); this.dmg(o, S.dmg); } g.beams.push({ x1: ox, y1: oy, x2: e.x, y2: e.y, col: '#bfe9ff', t: 0.18, w: 7 }); g.beams.push({ ring: 1, x: e.x, y: e.y, r: R, col: '#bfe9ff', t: 0.3 }); Audio.play('zap'); }
       else if (t.k === 'raio') { let src = { x: ox, y: oy }, cur = e; const hit = new Set(); for (let j = 0; j < T.chain + (t.lv - 1) && cur; j++) { hit.add(cur); g.beams.push({ x1: src.x, y1: src.y, x2: cur.x, y2: cur.y, col: T.col, t: 0.2, w: 5, zig: 1 }); this.dmg(cur, S.dmg * (j === 0 ? 1 : 0.75)); src = cur; cur = this.nearest(cur.x, cur.y, 170, hit); } Audio.play('zap'); }
+      else if (t.k === 'ima') { const R = S.range; let n = 0; for (const o of g.en) { if (o.spawnIn > 0 || Math.hypot(o.x - pd.x, o.y - pd.y) > R + o.r) continue; n++; this.dmg(o, S.dmg); if (o.def.kind === 'boss') continue; const dx = o.x - g.tree.x, dy = o.y - g.tree.y, d = Math.hypot(dx, dy) || 1, f = 80 + 25 * (t.lv - 1); o.x += dx / d * f; o.y += dy / d * f; o.mode = null; } g.beams.push({ ring: 1, x: pd.x, y: pd.y - 20, r: R, col: T.col, t: 0.35 }); if (n) Audio.play('zap'); }
+      else if (t.k === 'veneno') { const R = T.splash * (1 + 0.15 * (t.lv - 1)); for (const o of g.en) if (o.spawnIn <= 0 && Math.hypot(o.x - e.x, o.y - e.y) < R + o.r) { o.poisonT = 4; o.poisonD = Math.max(o.poisonD || 0, S.dmg); } g.beams.push({ ring: 1, x: e.x, y: e.y, r: R, col: T.col, t: 0.4 }); for (let i = 0; i < 10; i++) { const a = Math.random() * 6.28, r = Math.random() * R; this.part(e.x + Math.cos(a) * r, e.y + Math.sin(a) * r, 0, -30, 0.8, 9, 'rgba(138,255,58,0.7)'); } Audio.play('pick'); }
+      else if (t.k === 'sino') { const R = S.range, st = 1.2 + 0.4 * (t.lv - 1); for (const o of g.en) if (o.spawnIn <= 0 && Math.hypot(o.x - pd.x, o.y - pd.y) < R + o.r) { o.stunT = o.def.kind === 'boss' ? 0.4 : st; this.dmg(o, S.dmg); } g.beams.push({ ring: 1, x: pd.x, y: pd.y - 30, r: R, col: T.col, t: 0.45 }); this.text(pd.x, pd.y - 100, 'BLÉM!', T.col, 0.8); Audio.play('level'); }
+      else if (t.k === 'sniper') { this.dmg(e, S.dmg); g.beams.push({ x1: ox, y1: oy, x2: e.x, y2: e.y, col: T.col, t: 0.22, w: 4 }); for (let i = 0; i < 8; i++) { const a = Math.random() * 6.28; this.part(e.x, e.y, Math.cos(a) * 160, Math.sin(a) * 160, 0.35, 5, '#fff'); } Audio.play('shoot'); }
+      else if (t.k === 'meteoro') { const R = T.splash * (1 + 0.12 * (t.lv - 1)), mx = e.x, my = e.y, dm = S.dmg; g.warns.push({ x: mx, y: my, r: R, t: 0.8, T: 0.8 }); this.later(0.8, () => { this.boom(mx, my, R, dm); g.shake = Math.max(g.shake, 12); }); }
       else if (t.k === 'laser') { const a = Math.atan2(e.y - oy, e.x - ox), L = S.range + 60, x2 = ox + Math.cos(a) * L, y2 = oy + Math.sin(a) * L; for (const o of g.en) { if (o.spawnIn > 0) continue; const u = ((o.x - ox) * Math.cos(a) + (o.y - oy) * Math.sin(a)); if (u < 0 || u > L) continue; const px = ox + Math.cos(a) * u, py = oy + Math.sin(a) * u; if (Math.hypot(o.x - px, o.y - py) < o.r + 14) this.dmg(o, S.dmg); } g.beams.push({ x1: ox, y1: oy, x2, y2, col: T.col, t: 0.28, w: 12 + t.lv * 3 }); Audio.play('zap'); }
     }
   },
@@ -375,6 +390,8 @@ const S2 = {
       if (e.spawnIn > 0) { e.spawnIn -= dt; continue; }
       if (g.freezeT > 0 && e.def.kind !== 'boss') continue;
       if (e.slowT > 0) e.slowT -= dt;
+      if (e.poisonT > 0) { e.poisonT -= dt; e.pTick = (e.pTick || 0) - dt; if (e.pTick <= 0) { e.pTick = 0.5; this.dmg(e, e.poisonD * 0.5); if (e.hp <= 0) continue; } }
+      if (e.stunT > 0) { e.stunT -= dt; continue; }
       const D = e.def, spd = D.spd * 0.8 * (1 + g.wi * 0.03) * (e.slowT > 0 ? 0.45 : 1);
       // alvo: a árvore, a menos que a banana chegue bem perto
       const dp = alive ? Math.hypot(p.x - e.x, p.y - e.y) : 1e9, chase = dp < (D.kind === 'boss' ? 0 : 150);
@@ -546,12 +563,15 @@ const S2 = {
         const wob = 1 + Math.sin(e.t * 10) * 0.05, wind = e.mode === 'wind' || e.cur === 'wind', lg = e.lunge > 0 ? 6 : 0, la = Math.atan2(tr.y - e.y, tr.x - e.x);
         drawSpr(this.enemySprite(e.def), e.x + Math.cos(la) * lg + (wind ? (Math.random() - 0.5) * 4 : 0), e.y + Math.sin(la) * lg, sc * 1.1, (tr.x < e.x), 0, 1, e.fl > 0, wob);
         if (e.slowT > 0) { x.globalAlpha = 0.35; circ(x, e.x, e.y, e.r + 3); x.fillStyle = '#bfe9ff'; x.fill(); x.globalAlpha = 1; }
+        if (e.poisonT > 0) { x.globalAlpha = 0.3; circ(x, e.x, e.y, e.r + 2); x.fillStyle = '#8aff3a'; x.fill(); x.globalAlpha = 1; }
+        if (e.stunT > 0) for (let k = 0; k < 3; k++) { const a = g.t * 5 + k * 2.1; star(x, e.x + Math.cos(a) * e.r * 0.8, e.y - e.r - 8 + Math.sin(a) * 5, 6, 2.6, 5); fs(x, '#ffd21f', 1.5); }
         if (e.def.kind !== 'boss' && e.hp < e.max) { x.fillStyle = OUT; x.fillRect(e.x - 18, e.y - e.r - 14, 36, 6); x.fillStyle = '#ff4a6a'; x.fillRect(e.x - 17, e.y - e.r - 13, 34 * e.hp / e.max, 4); } }
       else this.drawHero(x);
     }
     for (const T2 of g.turrets || []) { x.fillStyle = 'rgba(0,0,0,0.25)'; ell(x, T2.x, T2.y + 22, 22, 7); x.fill(); x.drawImage(projSprite('snowman', '#fff'), T2.x - 30, T2.y - 40, 60, 60); }
     if (g.pet) { const P = g.pet; x.drawImage(glowSprite('#ff3a3a'), P.x - 20, P.y - 6, 40, 40); x.save(); x.translate(P.x, P.y); x.drawImage(projSprite('reindeer', '#b8783a'), -22, -22, 44, 44); x.restore(); }
     if (g.freezeT > 0) for (const e of g.en) { x.globalAlpha = 0.45; circ(x, e.x, e.y, e.r + 4); x.fillStyle = '#bfe9ff'; x.fill(); x.globalAlpha = 1; }
+    for (const w of g.warns) { const k = 1 - w.t / w.T; x.fillStyle = 'rgba(255,60,30,0.18)'; circ(x, w.x, w.y, w.r); x.fill(); x.strokeStyle = '#ff3a1a'; x.lineWidth = 4; circ(x, w.x, w.y, w.r * k); x.stroke(); const my = w.y - 600 * (1 - k); x.drawImage(glowSprite('#ff7a1a'), w.x - 50, my - 50, 100, 100); x.drawImage(projSprite('meteor', '#ff7a1a'), w.x - 32, my - 32, 64, 64); }
     // raios das torres
     for (const b of g.beams) { x.globalAlpha = Math.min(1, b.t * 6);
       if (b.ring) { x.strokeStyle = b.col; x.lineWidth = 5; circ(x, b.x, b.y, b.r * (1.2 - b.t)); x.stroke(); }
@@ -653,7 +673,7 @@ addEventListener('keydown', e => {
   if (STATE !== 's2') return;
   if (e.code === 'Escape' || e.code === 'KeyP') { S2.pause(); return; }
   if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); S2.startWave(); return; }
-  const m = /^Digit([1-6])$/.exec(e.code); if (m) { S2.build(TD_ORDER[+m[1] - 1]); return; }
+  const m = /^Digit([0-9])$/.exec(e.code); if (m) { S2.build(TD_ORDER[m[1] === '0' ? 9 : +m[1] - 1]); return; }
   if (e.code === 'KeyU' || e.code === 'KeyE') { if (S2.g && S2.g.onPad) S2.upgrade(); else S2.water(); return; }
   if (e.code === 'KeyX') S2.sell();
 });
