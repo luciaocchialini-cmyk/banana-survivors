@@ -12,8 +12,8 @@ const XShop = {
         extra: `<div class="box"><b>Evolução:</b> ${esc(w.evo.name)} — ${esc(w.evo.desc)}<br><span class="muted">Nível 8 + ${esc(p ? p.name : '')}</span></div><p class="muted">Depois de comprado, aparece nas escolhas de nível da Temporada 1.</p>`, tag: 'Lançamento' }; }
       case 'passive': { const p = P_BY_ID[it.ref]; return { name: p.name, img: iconURL(p.icon, p.color, 128), col: p.color, desc: p.desc, extra: `<p class="muted">Item de partida: depois de comprado, pode aparecer quando você sobe de nível (até nível ${p.max}).</p>`, tag: 'Item de partida' }; }
       case 'gun': { const g = XMAS_GUNS[it.ref]; return { name: g.name, img: iconURL(g.icon, g.col, 128), col: g.col, desc: it.desc,
-        extra: `<div class="stats"><div class="stat"><span>Dano</span><b>${g.dmg}${g.n > 1 ? ' x' + g.n : ''}</b></div><div class="stat"><span>Munição</span><b>${g.ammo}</b></div></div><p class="muted">Depois de comprada, aparece nas caixas de armas da arena.</p>`, tag: 'Arma da Temporada 2' }; }
-      case 'skin': return { name: it.name, img: this.skinImg(it.id), col: it.gold ? '#ffc21a' : '#e8243a', desc: it.desc, extra: '<p class="muted">Visual da Banana dos Tiros na arena e nos minigames.</p>', tag: 'Visual' };
+        extra: `<div class="stats"><div class="stat"><span>Dano</span><b>${g.dmg}${g.n > 1 ? ' x' + g.n : ''}</b></div><div class="stat"><span>Recarga</span><b>${g.cd}s</b></div></div><p class="muted">Depois de comprada, escolha ela como arma da sua banana na tela da Temporada 2.</p>`, tag: 'Arma da Temporada 2' }; }
+      case 'skin': return { name: it.name, img: this.skinImg(it.id), col: it.gold ? '#ffc21a' : '#e8243a', desc: it.desc, extra: '<p class="muted">Visual da sua banana na Temporada 2 · Defenda a Árvore.</p>', tag: 'Visual' };
       default: return { name: it.name, img: iconURL(it.icon, it.col, 128), col: it.col, desc: it.desc, extra: '', tag: it.cat.replace(/s$/, '') };
     }
   },
