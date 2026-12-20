@@ -283,6 +283,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 #ldgo{display:none;margin-top:10px;font-family:"Lilita One",sans-serif;font-size:clamp(26px,5vw,40px);color:var(--yel);-webkit-text-stroke:2.5px var(--out);paint-order:stroke fill;text-shadow:0 4px 0 var(--out);animation:ldpulse .9s ease-in-out infinite}
 @keyframes ldpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 #loader.done #ldpct{display:none}
+#ver{position:absolute;left:10px;bottom:6px;font:600 11px Fredoka,sans-serif;color:rgba(255,255,255,.55);z-index:3;pointer-events:none}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -296,6 +297,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
+  <div id="ver">versão 20/12 · 2</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -425,7 +427,17 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 
 <script>
 // instala o modo offline quando o jogo está hospedado num site próprio (não roda dentro do Claude)
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) { try {
+  // sempre procura versão nova: ao abrir, ao voltar para o app e a cada 5 minutos
+  const hadCtrl = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); });
+    setInterval(() => r.update().catch(() => {}), 5 * 60 * 1000);
+  }).catch(() => {});
+  // quando a versão nova assume, recarrega (só fora de uma partida, para não perder o jogo)
+  const tryReload = () => { if (reloaded) return; const inRun = typeof G !== 'undefined' && G && typeof STATE !== 'undefined' && STATE !== 'menu' && STATE !== 'over'; if (inRun) { setTimeout(tryReload, 3000); return; } reloaded = true; location.reload(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl) tryReload(); });
+} catch (e) {} }
 </script>
 <script src="js/data.js"></script>
 <script src="js/xmas.js"></script>
