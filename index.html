@@ -451,6 +451,21 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .tkres.big{font-size:clamp(22px,6.5vw,38px);animation:tkpop .3s,pulse .5s .3s infinite alternate}.tkres b{color:#7fe8ff}
 .xribbon{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%) rotate(2deg);white-space:nowrap;background:linear-gradient(#34c058,#1e8a3a);border:4px solid var(--out);border-radius:12px;padding:2px 18px;font-family:"Lilita One";font-size:clamp(16px,3.4vw,26px);color:#fff;-webkit-text-stroke:1.5px var(--out);paint-order:stroke fill;box-shadow:0 4px 0 var(--out);z-index:2}
 #s-title .logo{margin-bottom:26px;padding-bottom:24px}
+
+/* ---- Maestria e Histórias ---- */
+.mastbox{border-color:#4fb3ff}.mastbox.gold{border-color:var(--yel);box-shadow:0 0 14px rgba(255,210,31,.45)}
+.mastrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.mastlv{font-family:"Lilita One";color:#7fe8ff}.mastbox.gold .mastlv{color:var(--yel)}
+.mastbar{position:relative;height:18px;background:var(--out);border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.mastbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2a7ad8,#7fe8ff)}.mastbox.gold .mastbar i{background:linear-gradient(90deg,#ffb000,#fff2a0)}
+.mastbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:18px}
+.mastup{margin-top:6px;font-family:"Lilita One";font-size:20px;color:var(--yel);text-align:center;animation:pulse .6s infinite alternate}
+.mastic{position:absolute;top:6px;left:6px;background:#2a7ad8;color:#fff;border:2px solid var(--out);border-radius:8px;padding:0 5px;font-size:12px;font-weight:800}
+.mastic.gold{background:var(--yel);color:var(--out)}
+#chargrid .card.mestre{outline:3px solid var(--yel);box-shadow:0 0 14px rgba(255,210,31,.6),0 4px 0 var(--out)}
+.biobox summary{cursor:pointer;list-style:none}.biobox summary::-webkit-details-marker{display:none}.biobox summary::after{content:" ▾";color:var(--yel)}.biobox[open] summary::after{content:" ▴"}
+.biobox p{margin:8px 0 0;line-height:1.4}
+.biorow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.biop{flex:1;min-width:130px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.25);border-radius:10px;padding:4px 8px}.biop img{width:40px}.biop small{display:block;font-size:11px;opacity:.8}.biop b{font-size:13px}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -504,7 +519,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 20/12 · 18</div>
+  <div id="ver">versão 21/12 · 19</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -670,6 +685,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/admin.js"></script>
 <script src="js/natal.js"></script>
 <script src="js/tokens.js"></script>
+<script src="js/mestria.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>
