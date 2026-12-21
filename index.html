@@ -466,6 +466,22 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .biobox p{margin:8px 0 0;line-height:1.4}
 .biorow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .biop{flex:1;min-width:130px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.25);border-radius:10px;padding:4px 8px}.biop img{width:40px}.biop small{display:block;font-size:11px;opacity:.8}.biop b{font-size:13px}
+.menu .nyb,.nyb{background:linear-gradient(#ff6bff,#7a1ab8);color:#fff}
+.menu .xmasb.withny{grid-column:1/3}.menu .nyb{grid-column:3/4}
+#s-ny{background:linear-gradient(#0a0a2a 0%,#24104a 55%,#4a1a5a 100%);overflow-x:hidden}
+#s-ny .topbar,#s-ny .nywrap{position:relative;z-index:1}
+.nytitle{color:#ffd21f;text-shadow:0 0 12px #ff6bff}
+.nysky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nysky i{position:absolute;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 -26px 0 -2px currentColor,0 26px 0 -2px currentColor,26px 0 0 -2px currentColor,-26px 0 0 -2px currentColor,18px 18px 0 -2px currentColor,-18px -18px 0 -2px currentColor,18px -18px 0 -2px currentColor,-18px 18px 0 -2px currentColor;animation:nyfw 2.6s ease-out infinite;opacity:0}
+@keyframes nyfw{0%{transform:scale(.2);opacity:0}15%{opacity:1}70%{transform:scale(1.6);opacity:.8}100%{transform:scale(2);opacity:0}}
+.nyhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.nyhead>div:first-child{flex:1;min-width:200px}.nyhead h3{color:var(--yel)}
+.nystat{background:#fff;border:3px solid var(--out);border-radius:12px;padding:4px 12px;text-align:center}.nystat b{display:block;font-size:20px;color:#1a1024}.nystat small{font-size:12px;color:#1a1024}
+.nystat.tok{background:#bff4ff}
+.nyp{font-size:12px;font-weight:800;color:#ffd21f}
+.nymiss{font-size:13px;margin-top:6px}
+.nytag{position:absolute;top:4px;right:6px;font-size:14px}
+@media(max-width:600px){#s-ny .topbar{padding-right:178px!important}#s-ny .topbar h2{font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.nystat.tok{display:none}#nygrid{order:-1}}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -519,7 +535,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 21/12 · 19</div>
+  <div id="ver">versão 21/12 · 20</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -686,6 +702,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/natal.js"></script>
 <script src="js/tokens.js"></script>
 <script src="js/mestria.js"></script>
+<script src="js/anonovo.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>
