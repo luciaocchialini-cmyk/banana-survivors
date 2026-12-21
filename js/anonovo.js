@@ -382,7 +382,7 @@ const NyShop = {
     if (!this.sel) this.sel = list[0].id;
     $('nyhead').innerHTML = `<div><h3>🎆 30 bananas da virada</h3><p>${open ? 'Só podem ser compradas com <b>tokens 💠</b>, até <b>07/01</b>. Depois disso, ficam só com quem comprou!' : '<b>O evento acabou.</b> As bananas ficam só com quem comprou.'}</p></div>
       <div class="nystat"><b>${own}/30</b><small>suas</small></div><div class="nystat tok"><b>💠 ${fmtN(Tok.get())}</b><small>tokens</small></div>`;
-    $('nygrid').innerHTML = list.map(c => { const o = save.chars[c.id], r = RARITY[c.rarity]; return `<button class="card ${o ? '' : 'lock'} ${c.id === this.sel ? 'sel' : ''}" data-nyc="${c.id}" style="border-color:${r.color}"><img src="${charPortrait(c.id)}" alt=""><div class="nm">${esc(c.name.replace('Banana ', ''))}</div><div class="nyp">${o ? '✅ Sua' : '💠 ' + fmtN(NY_PRICE[c.rarity])}</div></button>`; }).join('');
+    $('nygrid').innerHTML = list.map(c => { const o = save.chars[c.id], r = RARITY[c.rarity]; return `<button class="card rar-${c.rarity} ${o ? '' : 'lock'} ${c.id === this.sel ? 'sel' : ''}" data-nyc="${c.id}" style="border-color:${r.color}"><img src="${charPortrait(c.id)}" alt=""><div class="nm">${esc(c.name.replace('Banana ', ''))}</div><div class="nyp">${o ? '✅ Sua' : '💠 ' + fmtN(NY_PRICE[c.rarity])}</div></button>`; }).join('');
     this.detail(this.sel);
   },
   detail(id) {

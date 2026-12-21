@@ -482,6 +482,15 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .nymiss{font-size:13px;margin-top:6px}
 .nytag{position:absolute;top:4px;right:6px;font-size:14px}
 @media(max-width:600px){#s-ny .topbar{padding-right:178px!important}#s-ny .topbar h2{font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.nystat.tok{display:none}#nygrid{order:-1}}
+/* fundo das cartas de personagem por raridade */
+.card[class*="rar-"] .nm{color:#fff;text-shadow:0 2px 0 #1a1024,0 0 3px #1a1024,0 0 3px #1a1024}
+.card.rar-comum{background:linear-gradient(#f4f4f4 0%,#9a9a9a 50%,#1a1a1a 100%)}
+.card.rar-rara{background:linear-gradient(#5ab8ff,#1a5ac8 55%,#0a2a6a)}
+.card.rar-epica{background:linear-gradient(#a85aff,#5a1ab0 55%,#2e1260)}
+.card.rar-lendaria{background:linear-gradient(#fff07a,#ffc21a 45%,#a8700a)}
+.card.rar-mitica{background:linear-gradient(#ff6a6a,#d8102a 55%,#6a0a14)}
+.card.rar-galactica,.card.rar-galactica.galcard{background:linear-gradient(160deg,#ff4a6a,#ff9a2a,#ffe14a,#5aff7a,#3ac8ff,#7a5aff,#ff5ae0) padding-box,linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0,#ff6bff) border-box;background-size:100% 100%,300% 100%}
+.card.lock[class*="rar-"]{filter:saturate(.7) brightness(.62)}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -535,7 +544,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 21/12 · 21</div>
+  <div id="ver">versão 21/12 · 22</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
