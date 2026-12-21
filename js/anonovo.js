@@ -454,3 +454,22 @@ const NyShop = {
   };
   nyBtn();
 })();
+
+// ================== CARTAS DE BANANA EVOLUÍDA: estrelas embaixo + brilho ==================
+function evoDecorate(sel, attr) {
+  document.querySelectorAll(sel).forEach(b => {
+    const id = b.dataset[attr], lv = typeof evoLvl === 'function' && save.chars[id] ? evoLvl(id) : 0;
+    b.classList.remove('evo1', 'evo2', 'evo3'); b.querySelectorAll('.evostars,.evospark').forEach(x => x.remove());
+    if (!lv) return;
+    b.classList.add('evo' + lv);
+    let sp = ''; for (let i = 0; i < lv * 2 + 1; i++) sp += `<i style="left:${[8, 84, 14, 78, 46, 2, 90][i]}%;top:${[10, 16, 62, 58, 2, 36, 40][i]}%;animation-delay:${i * 0.35}s">✦</i>`;
+    b.insertAdjacentHTML('afterbegin', `<span class="evospark" aria-hidden="true">${sp}</span>`);
+    b.insertAdjacentHTML('beforeend', `<div class="evostars" title="Evoluída ${lv}/3">${'★'.repeat(lv)}${'<s>★</s>'.repeat(3 - lv)}</div>`);
+  });
+}
+(function () {
+  const oGrid = UI.renderChars;
+  UI.renderChars = function () { oGrid.call(this); evoDecorate('#chargrid .card[data-ch]', 'ch'); };
+  const oNy = NyShop.render;
+  NyShop.render = function () { oNy.call(this); evoDecorate('#nygrid .card[data-nyc]', 'nyc'); };
+})();

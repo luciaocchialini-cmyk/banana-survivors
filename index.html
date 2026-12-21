@@ -491,6 +491,17 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .card.rar-mitica{background:linear-gradient(#ff6a6a,#d8102a 55%,#6a0a14)}
 .card.rar-galactica,.card.rar-galactica.galcard{background:linear-gradient(160deg,#ff4a6a,#ff9a2a,#ffe14a,#5aff7a,#3ac8ff,#7a5aff,#ff5ae0) padding-box,linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0,#ff6bff) border-box;background-size:100% 100%,300% 100%}
 .card.lock[class*="rar-"]{filter:saturate(.7) brightness(.62)}
+/* banana evoluída: estrelas embaixo da carta e brilhos em volta */
+.card.evo1,.card.evo2,.card.evo3{overflow:visible}
+.card.evo1{box-shadow:0 0 10px rgba(255,210,31,.55),0 4px 0 var(--out)}
+.card.evo2{box-shadow:0 0 16px rgba(255,210,31,.75),0 4px 0 var(--out)}
+.card.evo3{box-shadow:0 0 24px rgba(255,220,60,.95),0 0 6px #fff,0 4px 0 var(--out)}
+.evostars{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:#1a1024;border:2px solid #ffd21f;border-radius:12px;padding:0 6px;font-size:15px;line-height:20px;color:#ffd21f;white-space:nowrap;text-shadow:0 0 6px #ffb020;z-index:2;letter-spacing:1px}
+.evostars s{text-decoration:none;color:#5a4a6a;text-shadow:none}
+.evospark{position:absolute;inset:6px 6px auto 6px;aspect-ratio:1;pointer-events:none;z-index:1}
+.evospark i{position:absolute;font-style:normal;color:#fff6b0;font-size:14px;text-shadow:0 0 6px #ffd21f,0 0 2px #1a1024;animation:evotw 1.6s ease-in-out infinite}
+@keyframes evotw{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.2);opacity:1}}
+#chargrid,#nygrid{row-gap:20px}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -544,7 +555,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 21/12 · 22</div>
+  <div id="ver">versão 21/12 · 23</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>

@@ -34,24 +34,19 @@ function evoName(id) { const l = evoLvl(id); return l ? EVOS[id].stages[l - 1].n
 // ---------- visual ----------
 function makeEvoSprite(id, lv) {
   const E = EVOS[id], base = CH_BY_ID[id];
-  const sp = makeBananaSprite(Object.assign({}, base, { body: E.bodies[lv - 1] }), 64);
+  const sp = makeBananaSprite(base, 64); // visual comum da banana, sem mudar nada
   const src = sp.c, c = mkCanvas(src.width, src.height), x = c.getContext('2d'), W = c.width, s = sp.s, H = 64 * s;
   x.translate(W / 2, W / 2);
   // aura (maior a cada evolução)
   const R = H * (0.5 + lv * 0.1), g = x.createRadialGradient(0, 0, H * 0.15, 0, 0, R);
   g.addColorStop(0, rgba(E.col, 0.15 + lv * 0.12)); g.addColorStop(1, rgba(E.col, 0)); x.fillStyle = g; circ(x, 0, 0, R); x.fill();
-  if (lv >= 2) { // espinhos de energia
-    x.save(); x.globalAlpha = 0.55; const n = 10 + lv * 2;
-    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; x.beginPath(); x.moveTo(Math.cos(a - 0.12) * H * 0.42, Math.sin(a - 0.12) * H * 0.42); x.lineTo(Math.cos(a) * H * (0.6 + (i % 2) * 0.12 + lv * 0.04), Math.sin(a) * H * (0.6 + (i % 2) * 0.12 + lv * 0.04)); x.lineTo(Math.cos(a + 0.12) * H * 0.42, Math.sin(a + 0.12) * H * 0.42); x.closePath(); x.fillStyle = i % 2 ? E.col : '#fff'; x.fill(); }
-    x.restore();
-  }
   x.drawImage(src, -W / 2, -W / 2);
   // emblema: estrelas da evolução
   for (let i = 0; i < lv; i++) { star(x, (i - (lv - 1) / 2) * 0.15 * H, 0.62 * H, 0.07 * H, 0.03 * H, 5); fs(x, '#ffd21f', 0.02 * H); }
-  if (lv >= 3) { // auréola
-    x.save(); x.translate(0, -0.66 * H); x.scale(1, 0.3); circ(x, 0, 0, 0.2 * H); x.lineWidth = 0.08 * H; x.strokeStyle = OUT; x.stroke(); x.lineWidth = 0.045 * H; x.strokeStyle = '#fff6a0'; x.stroke(); x.restore();
-    x.fillStyle = '#fff'; for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.3; star(x, Math.cos(a) * H * 0.55, Math.sin(a) * H * 0.5, 0.035 * H, 0.012 * H, 4); x.fill(); }
-  }
+  // estrelinhas brilhando em volta da banana (mais estrelas a cada evolução)
+  const n = 3 + lv * 3;
+  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i + 0.5) / n * Math.PI * 2, rx = H * (0.43 + (i % 2) * 0.06), ry = H * (0.5 + (i % 2) * 0.04), r = H * (i % 3 ? 0.04 : 0.06);
+    star(x, Math.cos(a) * rx, Math.sin(a) * ry, r, r * 0.38, 4); fs(x, i % 2 ? '#fff6b0' : '#ffd21f', 0.012 * H); }
   return { c, flash: flashOf(c), ox: sp.ox, oy: sp.oy, s };
 }
 (function () {
