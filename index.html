@@ -539,6 +539,15 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .arjoy{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.5);display:none;pointer-events:none}
 .arjoy i{position:absolute;left:30px;top:30px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75)}
 @media(hover:hover) and (pointer:fine){#arsup{bottom:28px;width:70px;height:70px;font-size:24px}}
+/* loja dos galácticos */
+.gxshop{margin-top:14px}.gxhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gxhead h3{flex:1;color:var(--yel)}
+.gxb{background:linear-gradient(#ffd8a8,#e8a060)!important}
+.gxg{margin:12px 0 6px;font-family:"Lilita One";font-size:20px;color:#fff}
+.gxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.gxc{border:4px solid transparent;border-radius:16px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(160deg,#2a1a6a,#120a3a) padding-box,linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0,#ff6bff) border-box}
+.gxc img{width:88px;height:88px}.gxc b{font-size:13px;line-height:1.1;color:#fff;min-height:30px}.gxc .btn{width:100%}
+.gxok{font-weight:800;color:#7dff4a;font-size:14px}.gxc.own{background:linear-gradient(160deg,#4a2a9a,#2a1a6a) padding-box,linear-gradient(90deg,#ff6bff,#7fe8ff,#ffe14a,#3affe0,#ff6bff) border-box}
+.gxadd{color:#ffb060}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -592,7 +601,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 21/12 · 25</div>
+  <div id="ver">versão 21/12 · 26</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -762,6 +771,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/anonovo.js"></script>
 <script src="js/criaturas.js"></script>
 <script src="js/arena.js"></script>
+<script src="js/galacticos.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>

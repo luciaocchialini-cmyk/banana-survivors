@@ -294,7 +294,7 @@ const Arena = {
     const rk = arRank(sv.troph);
     const html = `<p>${AR_MODES[A.mode].i} <b>${AR_MODES[A.mode].n}</b> · placar <b style="color:#3aa0ff">${A.score[0]}</b> x <b style="color:#ff4a5a">${A.score[1]}</b></p>
       <p>💥 Você derrubou <b>${me.kills}</b> bananas rivais.</p>
-      <p>🏆 Troféus: <b>${dT >= 0 ? '+' : ''}${dT}</b> → ${rk[2]} ${fmtN(sv.troph)} (${rk[1]})</p><p>🪙 +${coins} moedas · 📈 maestria da ${esc(CH_BY_ID[me.id].name)}</p>`;
+      <p>🏆 Troféus: <b>${dT >= 0 ? '+' : ''}${dT}</b> → ${rk[2]} ${fmtN(sv.troph)} (${rk[1]})</p><p>🪙 +${coins} moedas · 📈 maestria da ${esc(CH_BY_ID[me.id].name)}</p>${A.bronzeAdd ? `<p class="gxadd">🥉 <b>+${A.bronzeAdd}</b> Troféus de Bronze (total ${sv.bronze})</p>` : ''}`;
     setTimeout(() => {
       Audio.stopMusic();
       msgBox(res === 'win' ? '🏆 VITÓRIA!' : res === 'draw' ? '🤝 EMPATE' : '💥 DERROTA', html, [['Jogar de novo', 'grn', () => this.start()], ['Voltar', 'pur', () => this.leave()]]);
