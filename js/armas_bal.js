@@ -77,7 +77,7 @@ buildChoices = function (n) {
   const top = [], ups = [], wn = [], pn = [];
   for (const f of fusionReady()) top.push({ kind: 'fusion', f, w: 1 });
   for (const w of evoReady()) top.push({ kind: 'evo', wp: w, w: 1 });
-  for (const w of G.weapons) if (!w.evolved && !w.fused && w.lvl < 8) ups.push({ kind: 'wlvl', wp: w, w: 10 * offerPenalty('u:' + w.id) ** 0.4 });
+  for (const w of G.weapons) if (!w.evolved && !w.fused && w.lvl < (w.def.maxLv || 8)) ups.push({ kind: 'wlvl', wp: w, w: 10 * offerPenalty('u:' + w.id) ** 0.4 });
   if (G.weapons.length < W_MAX) for (const d of WEAPONS) if (save.weapons[d.id] && !G.weapons.find(w => w.id === d.id) && !G.weapons.some(w => w.fused && FUSIONS.find(f => f.id === w.id && (f.a === d.id || f.b === d.id)))) wn.push({ kind: 'wnew', d, w: wnewWeight(d) });
   const pc = Object.keys(G.passives).length;
   for (const p of PASSIVES) {

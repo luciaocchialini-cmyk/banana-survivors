@@ -562,7 +562,7 @@ function buildChoices(n) {
   const opts = [];
   for (const f of fusionReady()) opts.push({ kind: 'fusion', f, w: 1000 });
   for (const w of evoReady()) opts.push({ kind: 'evo', wp: w, w: 1000 });
-  for (const w of G.weapons) if (!w.evolved && !w.fused && w.lvl < 8) opts.push({ kind: 'wlvl', wp: w, w: 10 });
+  for (const w of G.weapons) if (!w.evolved && !w.fused && w.lvl < (w.def.maxLv || 8)) opts.push({ kind: 'wlvl', wp: w, w: 10 });
   if (G.weapons.length < 6) for (const d of WEAPONS) if (save.weapons[d.id] && !G.weapons.find(w => w.id === d.id) && !G.weapons.some(w => w.fused && FUSIONS.find(f => f.id === w.id && (f.a === d.id || f.b === d.id)))) opts.push({ kind: 'wnew', d, w: 5 });
   const pc = Object.keys(G.passives).length;
   for (const p of PASSIVES) { if (p.xmas && !xOwn('p_' + p.id)) continue; const l = G.passives[p.id] || 0; if (l > 0 && l < p.max) opts.push({ kind: 'plvl', p, w: 8 }); else if (!l && pc < 6) opts.push({ kind: 'pnew', p, w: 4 + (G.S.luck - 1) * 4 }); }

@@ -522,6 +522,17 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .arpick{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.arpick>img{width:120px;height:120px}.arkit{flex:1;min-width:220px}.arkit .box{margin:6px 0}
 .arst{font-weight:800;font-size:14px}.arplay{font-size:26px;padding:14px 34px}
 .arch{margin:14px 0 6px;color:var(--yel)}
+.armaps,.netopt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.armaps b,.netopt b{color:#fff;font-size:15px;margin-right:4px}
+.armp{border:3px solid var(--out);border-radius:12px;background:#3a1a70;color:#fff;font-family:inherit;font-weight:800;font-size:14px;padding:7px 11px;cursor:pointer;box-shadow:0 3px 0 var(--out)}
+.armp.on{background:linear-gradient(#ffc83a,#e8861a);color:#1a1024}.armp:disabled{opacity:.75;cursor:default}.armp.on:disabled{opacity:1}
+.arbtns{display:flex;flex-direction:column;gap:8px}.arbtns #aronline{font-size:18px;padding:10px 18px}
+.netrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.netbox h3{margin:0 0 4px}.netbox input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:20px;font-weight:800;padding:8px 10px;border:3px solid var(--out);border-radius:10px;margin:6px 0 8px}
+#netcode{text-transform:uppercase;letter-spacing:6px;text-align:center;font-size:26px}
+.netcode{font-family:"Lilita One";font-size:34px;letter-spacing:5px;color:#ffd21f;-webkit-text-stroke:1px #1a1024;vertical-align:middle}
+.netteams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nett h3{margin:0 0 6px}.nett.blu{background:linear-gradient(#2a6ad8,#1a3a90)}.nett.red{background:linear-gradient(#d83a4a,#901a2a)}
+.netp{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border-radius:12px;padding:4px 8px;margin:4px 0;color:#fff}.netp img{width:42px;height:42px}.netp span{font-size:30px;width:42px;text-align:center}.netp small{opacity:.85}.netp.me{outline:3px solid #7dff4a}.netp.bot{opacity:.7}
+.netgo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.netwait{color:#fff;font-weight:800;font-size:18px;margin:0}
+@media (max-width:640px){.netrow,.netteams{grid-template-columns:1fr}}
 .arlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
 .arc{border:3px solid var(--out);border-radius:12px;padding:3px;cursor:pointer;background:#2e1260}.arc img{width:100%;aspect-ratio:1;display:block}.arc.on{outline:4px solid var(--yel)}
 .arhelp{margin-top:12px;font-size:14px}
@@ -548,6 +559,15 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .gxc img{width:88px;height:88px}.gxc b{font-size:13px;line-height:1.1;color:#fff;min-height:30px}.gxc .btn{width:100%}
 .gxok{font-weight:800;color:#fff;font-size:14px;background:#2a9a3a;border:2px solid var(--out);border-radius:8px;padding:0 8px}.gxc b{color:#fff;text-shadow:0 2px 0 #1a1024,0 0 3px #1a1024,0 0 3px #1a1024}
 .gxadd{color:#ffb060}
+.card.rar-divina,.arc.rar-divina{background:linear-gradient(135deg,#ff7a1a,#fff 22%,#ff7a1a 40%,#1a1024 62%,#e8102a 82%,#ff7a1a) padding-box,linear-gradient(90deg,#ff7a1a,#fff,#e8102a,#1a1024,#ff7a1a) border-box;background-size:100% 100%,300% 100%;animation:divb 3s linear infinite;box-shadow:0 0 14px rgba(255,122,26,.8)}
+@keyframes divb{to{background-position:0 0,300% 0}}
+.card.lock.rar-divina{filter:saturate(1) brightness(.8)}.card.lock.rar-divina img{filter:brightness(0) drop-shadow(0 0 6px #ff7a1a)}
+.rarhead.rh-divina{background:linear-gradient(90deg,#ff7a1a,#fff 30%,#e8102a 55%,#1a1024 80%,transparent 98%)}
+.divbox{border-color:#ff7a1a!important;background:linear-gradient(#fff4e8,#ffe0c0)!important;color:#1a1024}
+#divcode{position:fixed;z-index:9000;display:none;transform:translate(-50%,-50%);border:4px solid #1a1024;border-radius:18px;padding:8px 16px;cursor:pointer;font-family:inherit;color:#fff;text-align:center;
+  background:linear-gradient(135deg,#ff7a1a,#e8102a 50%,#1a1024);box-shadow:0 0 0 4px #fff,0 0 30px 10px rgba(255,122,26,.9);animation:divp .5s ease-in-out infinite alternate;touch-action:manipulation}
+#divcode.on{display:block}#divcode small{display:block;font-weight:800;font-size:12px}#divcode b{display:block;font-family:"Lilita One";font-size:28px;letter-spacing:3px;text-shadow:0 2px 0 #1a1024}
+@keyframes divp{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.1)}}
 .card.lock.rar-galactica{filter:saturate(1) brightness(.85)}.card.lock.rar-galactica img{filter:brightness(.55)}
 </style>
 </head>
@@ -602,7 +622,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 21/12 · 27</div>
+  <div id="ver">versão 21/12 · 28</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -773,6 +793,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/criaturas.js"></script>
 <script src="js/arena.js"></script>
 <script src="js/galacticos.js"></script>
+<script src="js/online.js"></script>
+<script src="js/divina.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>
