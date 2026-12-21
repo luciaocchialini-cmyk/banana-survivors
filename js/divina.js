@@ -108,7 +108,8 @@ const ESP = {
 // ================== CÓDIGO SECRETO ==================
 const Div = {
   force: false, cur: null,
-  owned() { return !!save.chars[DIV_ID]; },
+  list() { return CHARACTERS.filter(c => c.rarity === 'divina'); },
+  owned() { return this.list().every(c => save.chars[c.id]); },
   // sorteia no começo de cada partida
   roll(mode) {
     this.hide(); this.cur = null;
@@ -134,9 +135,10 @@ const Div = {
   claim() {
     const c = this.cur; if (!c || !c.on) return;
     this.hide(); this.cur = null;
-    if (this.owned()) return;
-    save.divCode = c.code; unlockChar(CH_BY_ID[DIV_ID]);
-    UI.toast('✨ CÓDIGO SECRETO!', 'Você achou a Banana Divina, a banana central do jogo!');
+    const left = this.list().filter(x => !save.chars[x.id]); if (!left.length) return;
+    const got = left[Math.random() * left.length | 0];
+    save.divCode = c.code; unlockChar(got);
+    UI.toast('✨ CÓDIGO SECRETO!', got.id === DIV_ID ? 'Você achou a Banana Divina, a banana central do jogo!' : `Você achou a ${got.name}!`);
   },
 };
 (function () {
@@ -156,7 +158,7 @@ const Div = {
   const oDet = UI.charDetail;
   UI.charDetail = function (id) {
     const r = oDet.apply(this, arguments);
-    if (id === DIV_ID && !save.chars[id]) { const box = [...document.querySelectorAll('#chardetail .box')].find(x => x.textContent.startsWith('Como desbloquear')); if (box) box.outerHTML = `<div class="box divbox"><b>🔒 Como desbloquear:</b><br>${esc(CH_BY_ID[id].unlock.text)}<br><small>Chance de aparecer: 1,5% por partida.</small></div>`; }
+    if (CH_BY_ID[id] && CH_BY_ID[id].rarity === 'divina' && !save.chars[id]) { const box = [...document.querySelectorAll('#chardetail .box')].find(x => x.textContent.startsWith('Como desbloquear')); if (box) box.outerHTML = `<div class="box divbox"><b>🔒 Como desbloquear:</b><br>${esc(CH_BY_ID[id].unlock.text)}<br><small>Chance de aparecer: 1,5% por partida.</small></div>`; }
     return r;
   };
 })();
