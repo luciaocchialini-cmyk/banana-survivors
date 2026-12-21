@@ -502,6 +502,13 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 .evospark i{position:absolute;font-style:normal;color:#fff6b0;font-size:14px;text-shadow:0 0 6px #ffd21f,0 0 2px #1a1024;animation:evotw 1.6s ease-in-out infinite}
 @keyframes evotw{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.2);opacity:1}}
 #chargrid,#nygrid{row-gap:20px}
+/* fileiras de raridade e criaturas */
+.rarhead{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 -4px;padding:4px 12px;border-radius:12px;border:3px solid var(--out);background:linear-gradient(90deg,var(--rc),transparent 85%);font-family:"Lilita One";font-size:19px;color:#fff;text-shadow:0 2px 0 #1a1024}
+.rarhead span{font-size:14px;background:rgba(0,0,0,.4);border-radius:8px;padding:0 8px}
+.rarhead.rh-comum{background:linear-gradient(90deg,#e8e8e8,#3a3a3a 50%,transparent 90%)}
+.rarhead.rh-galactica{background:linear-gradient(90deg,#ff4a6a,#ffe14a,#5aff7a,#3ac8ff,#7a5aff,transparent 95%)}
+.crtag{position:absolute;top:4px;right:6px;font-size:13px}
+.crtipo{display:inline-block;background:#ff3a4a;color:#fff;border:2px solid var(--out);border-radius:10px;padding:0 8px;font-size:13px;font-weight:800;margin-bottom:6px}
 </style>
 </head>
 <body class="natal" data-screen="title">
@@ -555,7 +562,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 21/12 · 23</div>
+  <div id="ver">versão 21/12 · 24</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -723,6 +730,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/tokens.js"></script>
 <script src="js/mestria.js"></script>
 <script src="js/anonovo.js"></script>
+<script src="js/criaturas.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>
