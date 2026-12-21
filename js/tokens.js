@@ -8,8 +8,8 @@ const TK_QUAL = [
   { n: 'Ouro', c: '#ffd21f', i: '🥇' }, { n: 'Diamante', c: '#7fe8ff', i: '💎' },
 ];
 const TK_COMBO_W = [30, 25, 18, 12, 8, 5, 2]; // chance base de ×1 … ×7
-// evento de Natal: tokens só até 30/12 (inclusive), no máximo 3 caixas por dia
-const TK_END = new Date(2026, 11, 31, 0, 0, 0).getTime(), TK_DAY_MAX = 3;
+// evento de Natal: tokens só até 07/01 (inclusive), no máximo 3 caixas por dia
+const TK_END = new Date(2027, 0, 8, 0, 0, 0).getTime(), TK_DAY_MAX = 3;
 function tkNow() { return Tok.now ? Tok.now() : Date.now(); }
 function tkEvent() { return tkNow() < TK_END; }
 function tkToday() { const d = new Date(tkNow()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -131,7 +131,7 @@ const Tok = {
   Evo.buy = function (id) {
     const D = EVOS[id]; if (!D || !D.token) return oBuy.call(this, id);
     const lv = evoLvl(id); if (lv >= 3 || !save.chars[id]) return;
-    if (!tkEvent()) { UI.toast('Evento encerrado', 'Os tokens eram só do evento de Natal (até 30/12).'); return; }
+    if (!tkEvent()) { UI.toast('Evento encerrado', 'Os tokens eram só do evento de Natal e Ano Novo (até 07/01).'); return; }
     if (Tok.get() < TOKEN_EVO) { UI.toast('Tokens insuficientes', 'Faltam ' + fmtN(TOKEN_EVO - Tok.get()) + ' 💠. Jogue partidas para ganhar mais!'); return; }
     save.tokens -= TOKEN_EVO; save.evo = save.evo || {}; save.evo[id] = lv + 1; writeSave();
     delete PORTRAIT[id]; Audio.play('evolve'); UI.coins();
@@ -146,7 +146,7 @@ const Tok = {
     if (!tkEvent()) {
       if (!lv) return '';
       const got = D.stages.slice(0, lv).map((s, i) => `<div class="evor done"><div><b>${'★'.repeat(i + 1)} ${esc(s.name)}</b><br><small><b>${esc(s.power)}:</b> ${esc(s.desc)}</small></div><b style="font-size:22px;flex:none">✅</b></div>`).join('');
-      return `<div class="box evobox" style="border-color:${D.col}"><b>✨ Evoluções (${lv}/3)</b> <small class="muted">🎄 conquistadas no evento de Natal</small>${got}</div>`;
+      return `<div class="box evobox" style="border-color:${D.col}"><b>✨ Evoluções (${lv}/3)</b> <small class="muted">🎄 conquistadas no evento de Natal e Ano Novo</small>${got}</div>`;
     }
     const rows = D.stages.map((s, i) => {
       const done = lv > i, next = lv === i;
@@ -189,7 +189,7 @@ const TkBox = {
     const cells = [1, 2, 3, 4, 5, 6, 7].map(k => `<div class="tkc" data-k="${k}">×${k}</div>`).join('');
     const ok = o.stars > 0;
     el.innerHTML = `<div class="tkin">
-      <h2>🎁 CAIXA FINAL</h2><div class="muted">${esc(o.mode)}</div>${o.idx ? `<div class="tkday">Caixa ${o.idx} de ${TK_DAY_MAX} de hoje · 🎄 evento até 30/12</div>` : ''}
+      <h2>🎁 CAIXA FINAL</h2><div class="muted">${esc(o.mode)}</div>${o.idx ? `<div class="tkday">Caixa ${o.idx} de ${TK_DAY_MAX} de hoje · 🎆 evento até 07/01</div>` : ''}
       <div class="tkrow"><div><small>Estrelas</small><div>${starsH}</div></div>
         <div><small>Qualidade</small><div class="tkq" style="color:${Q.c}">${Q.i} ${Q.n}</div></div></div>
       ${ok ? `<div class="tkbase">💠 ${TOKEN_BASE} tokens</div><div class="tkreel">${cells}</div>

@@ -57,7 +57,7 @@ const NY_BY = {};
   for (const [id, name, rarity, body, acc, face, weapon, stats, spn, spd, fx, sn, sd, desc, at] of NY_LIST) {
     const c = { id, name, rarity, body, acc, face, ny: true, desc, stats, weapon,
       special: { name: spn, desc: spd, fx }, supreme: { id: 'ny_' + id.slice(3), name: sn, desc: sd },
-      unlock: { ny: NY_PRICE[rarity], text: 'Compre na 🎆 Lojinha de Ano Novo com ' + NY_PRICE[rarity] + ' tokens 💠 (só durante o evento).' },
+      unlock: { ny: NY_PRICE[rarity], text: 'Compre na 🎆 Lojinha de Ano Novo com ' + NY_PRICE[rarity] + ' tokens 💠 (só até 07/01).' },
       attr: { forca: at[0], vida: at[1], moedas: at[2] } };
     CHARACTERS.push(c); CH_BY_ID[id] = c; NY_BY[c.supreme.id] = id;
   }
@@ -380,7 +380,7 @@ const NyShop = {
   render() {
     const list = this.list(), own = list.filter(c => save.chars[c.id]).length, open = nyOpen();
     if (!this.sel) this.sel = list[0].id;
-    $('nyhead').innerHTML = `<div><h3>🎆 30 bananas da virada</h3><p>${open ? 'Só podem ser compradas com <b>tokens 💠</b>, até <b>30/12</b>. Depois disso, ficam só com quem comprou!' : '<b>O evento acabou.</b> As bananas ficam só com quem comprou.'}</p></div>
+    $('nyhead').innerHTML = `<div><h3>🎆 30 bananas da virada</h3><p>${open ? 'Só podem ser compradas com <b>tokens 💠</b>, até <b>07/01</b>. Depois disso, ficam só com quem comprou!' : '<b>O evento acabou.</b> As bananas ficam só com quem comprou.'}</p></div>
       <div class="nystat"><b>${own}/30</b><small>suas</small></div><div class="nystat tok"><b>💠 ${fmtN(Tok.get())}</b><small>tokens</small></div>`;
     $('nygrid').innerHTML = list.map(c => { const o = save.chars[c.id], r = RARITY[c.rarity]; return `<button class="card ${o ? '' : 'lock'} ${c.id === this.sel ? 'sel' : ''}" data-nyc="${c.id}" style="border-color:${r.color}"><img src="${charPortrait(c.id)}" alt=""><div class="nm">${esc(c.name.replace('Banana ', ''))}</div><div class="nyp">${o ? '✅ Sua' : '💠 ' + fmtN(NY_PRICE[c.rarity])}</div></button>`; }).join('');
     this.detail(this.sel);
