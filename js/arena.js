@@ -114,7 +114,7 @@ const Arena = {
     Audio.startMusic({ tempo: 150, scale: [0, 2, 3, 5, 7, 8, 10], root: 57, wave: 'square' });
     this.resize(); this.hud();
     if (innerHeight > innerWidth && IS_TOUCH) UI.toast('📱 Dica', 'Vire o celular de lado para ver mais da arena!');
-    UI.banner(AR_MODES[mode].n.toUpperCase() + '!', mode === 'cacho' ? 'Junte 10 bananas douradas e segure!' : 'Derrube 10 bananas rivais!', '#ffd21f', true);
+    UI.banner(AR_MODES[mode].n.toUpperCase() + '!', mode === 'cacho' ? 'Junte 10 bananas douradas e segure!' : mode === 'futebol' ? 'Faça 2 gols no gol rival!' : 'Derrube 10 bananas rivais!', '#ffd21f', true);
   },
   spawnPos(team, slot) { const x = team ? AR_W - 125 : 125, y = AR_H / 2 + (slot - 1) * 80 * (team ? -1 : 1); return [x, y]; },
   mkUnit(id, team, slot, bot) {
@@ -411,7 +411,7 @@ const Arena = {
   hud() {
     const A = this.A; if (!A) return;
     const left = Math.max(0, A.T - A.t), m = Math.floor(left / 60), s = Math.floor(left % 60);
-    const ic = A.mode === 'cacho' ? '🍌' : '💥';
+    const ic = A.mode === 'cacho' ? '🍌' : A.mode === 'futebol' ? '⚽' : '💥';
     const mt = A.me.team; $('arscore').innerHTML = `<span class="ars blu">${ic} ${A.score[mt]}</span><span class="art">${m}:${String(s).padStart(2, '0')}</span><span class="ars red">${A.score[1 - mt]} ${ic}</span>`;
     const cd = A.cd; $('arcd').style.display = cd ? '' : 'none'; if (cd) { $('arcd').textContent = (cd.team === A.me.team ? 'Seu time vence em ' : 'Rivais vencem em ') + Math.ceil(cd.t) + 's!'; $('arcd').className = cd.team !== A.me.team ? 'red' : 'blu'; }
     const me = A.me; $('arsup').classList.toggle('ready', me.sup >= 1); $('arsup').style.setProperty('--p', Math.round(me.sup * 100) + '%');
