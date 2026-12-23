@@ -478,6 +478,8 @@ const L2_BN = {};
   const UNDER = new Set(['cup', 'cone', 'cupliner', 'jar', 'bowl']);
   const FACELESS = new Set(['chips', 'hockeymask', 'fencing', 'racehelmet', 'webmask', 'sheet']);
   const OWNEYES = new Set(['animeeyes', 'sunglasses', 'goggles']);
+  const BODYPAINT = new Set(['choc', 'drip', 'glaze', 'sprinkles', 'burnt', 'frost', 'grill', 'crumbs', 'cinnamon', 'wrinkles', 'wrap', 'stuffed', 'waffle', 'sushi', 'pizza', 'cookie', 'jelly', 'roll', 'loaf', 'syrup', 'jersey', 'headband', 'swimcap', 'gi', 'belt', 'scarf', 'mecha', 'doodle', 'penguin', 'beestripes', 'ladybug', 'pixel', 'clay', 'manga', 'mummy', 'skull', 'rocky', 'sash', 'webmask']);
+  window.L2_DECO = { D, FACELESS, OWNEYES, BODYPAINT };
   function drawBn(ctx, b, S) {
     const u = S * 0.66, lw = Math.max(1.2, S * 0.045), names = b.deco.map(d => d[0]);
     ctx.save(); ctx.translate(S * 0.46, S * 0.56);
@@ -493,8 +495,6 @@ const L2_BN = {};
       bananaPath(ctx, u); fs(ctx, b.body, lw);
       ctx.save(); bananaPath(ctx, u); ctx.clip(); ctx.fillStyle = 'rgba(0,0,0,.1)'; ctx.beginPath(); ctx.ellipse(0.2 * u, 0.05 * u, 0.12 * u, 0.5 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
-    // enfeites que pintam o corpo primeiro
-    const BODYPAINT = new Set(['choc', 'drip', 'glaze', 'sprinkles', 'burnt', 'frost', 'grill', 'crumbs', 'cinnamon', 'wrinkles', 'wrap', 'stuffed', 'waffle', 'sushi', 'pizza', 'cookie', 'jelly', 'roll', 'loaf', 'syrup', 'jersey', 'headband', 'swimcap', 'gi', 'belt', 'scarf', 'mecha', 'doodle', 'penguin', 'beestripes', 'ladybug', 'pixel', 'clay', 'manga', 'mummy', 'skull', 'rocky', 'sash', 'webmask']);
     for (const [n, k] of b.deco) if (BODYPAINT.has(n) && D[n]) D[n](ctx, u, lw, k);
     // rosto
     if (!names.some(n => FACELESS.has(n))) {
