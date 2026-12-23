@@ -19,7 +19,7 @@ const MIS = {
   fest: { g: [1, 2, 3], t: n => `Jogue ${n} ${n > 1 ? 'partidas' : 'partida'} do Festivo de Natal`, i: '🎄', v: (s, b) => Fest.sv().plays - b.fest, only: () => typeof tkEvent === 'function' && tkEvent() },
 };
 const GIFTS = [
-  { c: 200, t: '200 moedas' }, { c: 300, t: '300 moedas' }, { br: 15, t: '15 🥉 bronze' }, { c: 500, t: '500 moedas' },
+  { c: 200, t: '200 moedas' }, { c: 300, t: '300 moedas' }, { c: 400, t: '400 moedas' }, { c: 500, t: '500 moedas' },
   { tk: 50, c2: 600, t: '50 💠 tokens' }, { c: 800, t: '800 moedas' }, { big: 1, c: 1500, t: 'BAÚ GRANDE: 1500 moedas + uma banana nova!' },
 ];
 const Daily = {

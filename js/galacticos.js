@@ -40,7 +40,7 @@ const GX_BY = {};
   for (const [id, name, body, acc, face, weapon, stats, spn, spd, fx, sn, sd, rec, desc, at, grp] of GX_LIST) {
     const c = { id, name, rarity: 'galactica', body, acc, face, gx: grp, desc, stats, weapon,
       special: { name: spn, desc: spd, fx }, supreme: { id: 'sup_' + id, name: sn, desc: sd },
-      unlock: { arena: GX_PRICE, text: `Compre com ${GX_PRICE} 🥉 Troféus de Bronze na Arena 3x3 (aba Jogar).` },
+      unlock: { arena: GX_PRICE, text: 'Ganhe no 🏆 Caminho de Troféus da Arena 3x3.' },
       attr: { forca: at[0], vida: at[1], moedas: at[2] } };
     CHARACTERS.push(c); CH_BY_ID[id] = c; GX_BY[id] = c;
     NY_SUP[id] = rec; NY_BY[c.supreme.id] = id;
@@ -147,25 +147,13 @@ const GxShop = {
   },
 };
 (function () {
-  // menu da arena ganha a loja
-  const oMenu = Arena.renderMenu;
-  Arena.renderMenu = function () { oMenu.call(this); $('armenu').insertAdjacentHTML('beforeend', GxShop.html()); const h = $('armenu').querySelector('.arhead'); if (h) h.insertAdjacentHTML('beforeend', `<div class="artro gxb"><b>🥉 ${arBronze()}</b><small>bronze</small></div>`); };
-  // prêmio de bronze no fim da partida
-  const oFin = Arena.finish;
-  Arena.finish = function (res) {
-    const A = this.A; if (!A || A.over) return oFin.apply(this, arguments);
-    const add = (res === 'win' ? 10 : res === 'draw' ? 6 : 3) + Math.min(5, A.me.kills), sv = this.sv();
-    sv.bronze = (sv.bronze || 0) + add; A.bronzeAdd = add;
-    const r = oFin.apply(this, arguments);
-    return r;
-  };
   document.addEventListener('click', e => { const b = e.target.closest('[data-gxbuy]'); if (b && !b.disabled) { e.stopPropagation(); GxShop.buy(b.dataset.gxbuy); } }, true);
   // detalhe da banana bloqueada
   const oDet = UI.charDetail;
   UI.charDetail = function (id) {
     const r = oDet.apply(this, arguments), c = CH_BY_ID[id];
-    if (c && c.gx && !save.chars[id]) { const box = [...document.querySelectorAll('#chardetail .box')].find(b => b.textContent.startsWith('Como desbloquear')); if (box) box.outerHTML = `<button class="btn" style="width:100%;background:linear-gradient(#ffb03a,#e85a1a)" data-go="arena">🥉 Comprar na Arena 3x3 · ${GX_PRICE} troféus de bronze (você tem ${arBronze()})</button>`; }
+    if (c && c.gx && !save.chars[id]) { const box = [...document.querySelectorAll('#chardetail .box')].find(b => b.textContent.startsWith('Como desbloquear')); if (box) box.outerHTML = `<button class="btn" style="width:100%;background:linear-gradient(#ffb03a,#e85a1a)" data-go="arena">🏆 Ganhe no Caminho de Troféus da Arena 3x3 · ${fmtN(trGxAt(id))} troféus (você tem ${fmtN(Arena.sv().troph)})</button>`; }
     return r;
   };
-  if (typeof Admin !== 'undefined' && Admin.grantAll) { const oG = Admin.grantAll; Admin.grantAll = function () { const r = oG.apply(this, arguments); Arena.sv().bronze = Math.max(arBronze(), 9999); writeSave(); return r; }; }
+  if (typeof Admin !== 'undefined' && Admin.grantAll) { const oG = Admin.grantAll; Admin.grantAll = function () { const r = oG.apply(this, arguments); writeSave(); return r; }; }
 })();

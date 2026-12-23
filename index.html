@@ -68,6 +68,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .menu .play{grid-column:1/3;font-size:32px;padding:14px}.menu .rankb{font-size:22px;background:linear-gradient(#a8ff7a,#4ac82a)}
 .corner{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:8px;align-items:center;z-index:5}
 .corner .btn{width:48px;padding:0}
+.tropill{cursor:pointer;font:inherit;gap:4px;color:inherit}.tropill em{font-style:normal}.tropill.ready{animation:trpulse 1.2s infinite}@keyframes trpulse{50%{transform:scale(1.08);box-shadow:0 0 14px #ffd21f}}.trmode{display:block;font-style:normal;font-size:12px;margin-top:4px;color:#ffd21f;font-weight:700}.arc{position:relative}.trbt{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:10px;background:rgba(26,16,36,.85);color:#ffd21f;border-radius:6px;padding:1px 4px;white-space:nowrap;font-weight:700}.trbig{color:#ffd21f}.trbar{position:relative;height:22px;background:rgba(0,0,0,.35);border-radius:11px;overflow:hidden;margin:8px 0}.trbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffb020,#ffe14a)}.trbar span{position:relative;display:block;text-align:center;font-size:12px;line-height:22px;font-weight:700;color:#fff;text-shadow:0 1px 2px #1a1024}.trlist{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.tri{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(0,0,0,.25);border-radius:12px;padding:6px;border:2px solid transparent;opacity:.65}.tri.ok{opacity:1;border-color:#ffd21f}.tri.got{border-color:#4ad66a;opacity:.85}.tri img{width:64px;height:64px}.tri small{font-size:11px;text-align:center;line-height:1.1;min-height:24px}.trcoin{font-size:40px;line-height:64px}.trt{font-size:12px}.trroad{margin-top:12px}.trside{background:linear-gradient(#ffe14a,#e8a81a)}
+
 /* cartões */
 .grid{display:grid;gap:10px;width:100%}
 .card{background:linear-gradient(#4a2290,#2e1260);border:4px solid var(--out);border-radius:16px;padding:8px;position:relative;text-align:center;box-shadow:0 4px 0 var(--out);cursor:pointer}
@@ -638,7 +640,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 23/12 · 41</div>
+  <div id="ver">versão 23/12 · 42</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -819,6 +821,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/personagens200.js"></script>
 <script src="js/ajudantes.js"></script>
 <script src="js/evolucoes.js"></script>
+<script src="js/trofeus.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>

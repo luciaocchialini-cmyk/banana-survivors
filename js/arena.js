@@ -59,7 +59,7 @@ function arKit(id) {
   const a = c.attr || { forca: 100, vida: 100 };
   return { atk, sup, hp: Math.round(3000 * a.vida / 100), dmg: 560 * a.forca / 100, spd: 235 * (1 + Math.min(0.15, (c.stats.speed || 0) * 0.6)) };
 }
-const AR_RANKS = [[0, 'Bronze', '🥉'], [100, 'Prata', '🥈'], [250, 'Ouro', '🥇'], [500, 'Diamante', '💎'], [900, 'Mestre', '👑']];
+const AR_RANKS = [[0, 'Bronze', '🥉'], [100, 'Prata', '🥈'], [250, 'Ouro', '🥇'], [500, 'Diamante', '💎'], [900, 'Mestre', '👑'], [1500, 'Lendário', '🔥'], [2500, 'Campeão', '🏆']];
 function arRank(t) { let r = AR_RANKS[0]; for (const x of AR_RANKS) if (t >= x[0]) r = x; return r; }
 const AR_MODES = {
   cacho: { n: 'Cacho de Ouro', i: '🍌', d: 'Bananas douradas saem do centro. O time que juntar 10 e segurar por 15 segundos vence. Se cair, derruba tudo!', time: 180 },
@@ -329,9 +329,9 @@ const Arena = {
   },
   finish(res) {
     const A = this.A; if (A.over) return; A.over = true;
-    const sv = this.sv(), me = A.me, dT = res === 'win' ? 8 + Math.min(4, me.kills) : res === 'draw' ? 2 : -Math.min(sv.troph, 4);
+    const sv = this.sv(), me = A.me, dT = arTroDelta(res, me, A.mode);
     const coins = res === 'win' ? 150 : res === 'draw' ? 70 : 40;
-    sv.troph = Math.max(0, sv.troph + dT); sv.best = Math.max(sv.best, sv.troph); if (res === 'win') sv.wins++;
+    arTroApply(me.id, A.mode, dT); if (res === 'win') sv.wins++;
     save.coins += coins; save.mast = save.mast || {}; save.mast[me.id] = (save.mast[me.id] || 0) + (res === 'win' ? 350 : 140);
     writeSave(); UI.coins();
     Audio.play(res === 'win' ? 'win' : 'die');
@@ -339,7 +339,7 @@ const Arena = {
     const rk = arRank(sv.troph);
     const html = `<p>${AR_MODES[A.mode].i} <b>${AR_MODES[A.mode].n}</b> · placar <b style="color:#3aa0ff">${A.score[me.team]}</b> x <b style="color:#ff4a5a">${A.score[1 - me.team]}</b></p>
       <p>💥 Você derrubou <b>${me.kills}</b> bananas rivais.</p>
-      <p>🏆 Troféus: <b>${dT >= 0 ? '+' : ''}${dT}</b> → ${rk[2]} ${fmtN(sv.troph)} (${rk[1]})</p><p>🪙 +${coins} moedas · 📈 maestria da ${esc(CH_BY_ID[me.id].name)}</p>${A.bronzeAdd ? `<p class="gxadd">🥉 <b>+${A.bronzeAdd}</b> Troféus de Bronze (total ${sv.bronze})</p>` : ''}`;
+      <p class="trres">🏆 <b>${dT >= 0 ? '+' : ''}${dT}</b> troféus no ${AR_MODES[A.mode].i} ${AR_MODES[A.mode].n}</p><p>${esc(CH_BY_ID[me.id].name)}: <b>🏆 ${fmtN(arBt(me.id))}</b> · Total: ${rk[2]} <b>${fmtN(sv.troph)}</b> (${rk[1]})</p>${arRoadReady() ? '<p class="gxadd">🎁 Tem prêmio novo no Caminho de Troféus!</p>' : ''}<p>🪙 +${coins} moedas · 📈 maestria da ${esc(CH_BY_ID[me.id].name)}</p>`;
     setTimeout(() => {
       Audio.stopMusic();
       const onl = A.online && typeof Net !== 'undefined';
