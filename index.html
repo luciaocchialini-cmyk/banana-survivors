@@ -321,7 +321,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 #loader.done #ldpct{display:none}
 .menu .rkb{font-size:19px;background:linear-gradient(#ffe14a,#ff9a1a);color:#3a1a00}
 .menu .xmasb{grid-column:1/-1}
-.evobox{display:flex;flex-direction:column;gap:6px}
+.evobox{display:flex;flex-direction:column;gap:6px}.evoth{width:54px;height:54px;flex:none;border-radius:10px;background:rgba(255,255,255,.08)}.evor>div{flex:1}.evotag{position:absolute;bottom:4px;right:4px;font-size:10px;line-height:1;padding:3px 5px;border-radius:8px;color:#fff;text-shadow:0 1px 0 #1a1024;border:2px solid #1a1024;font-weight:900}
 .evor{display:flex;align-items:center;gap:8px;justify-content:space-between;background:rgba(0,0,0,.22);border-radius:12px;padding:6px 8px}
 .evor.done{background:rgba(125,255,74,.14)}.evor small{opacity:.9}.evor .btn{flex:none;white-space:nowrap}
 .rkcenter{text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -638,7 +638,7 @@ body.natal .card{box-shadow:0 4px 0 var(--out),inset 0 5px 0 rgba(255,255,255,.2
 <!-- TÍTULO -->
 <section class="screen on" id="s-title">
   <div class="xlights" id="tlights" aria-hidden="true"></div>
-  <div id="ver">versão 23/12 · 38</div>
+  <div id="ver">versão 23/12 · 40</div>
   <div class="logo" aria-label="Banana Survivors"><span class="l1">BANANA</span><span class="l2">SURVIVORS</span><div class="xribbon">🎄 Atualização de Natal 🎄</div></div>
   <div class="menu">
     <button class="btn play" data-go="chars" data-mode="play">JOGAR</button>
@@ -818,6 +818,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|a
 <script src="js/lanc200.js"></script>
 <script src="js/personagens200.js"></script>
 <script src="js/ajudantes.js"></script>
+<script src="js/evolucoes.js"></script>
 <script src="js/fort.js"></script>
 <script src="js/loader.js"></script>
 </body>

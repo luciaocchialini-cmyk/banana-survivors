@@ -37,7 +37,7 @@ const P2_BY_ACC = {};
     if (names.includes('mecha')) face = 'robot';
     if (names.includes('sheet')) face = 'ghost';
     const name = wname.startsWith('Banana') ? wname : 'Banana ' + wname.replace(/^Banana /, '');
-    const c = { id, name, rarity, body, acc: 'p2_' + wid, face, p2: g, desc: wdesc, stats, weapon: 'l2_' + wid,
+    const c = { id, name, rarity, body, acc: 'p2_' + wid, face, p2: g, desc: wdesc, stats, weapon: base,
       special: { name: G2.sp, desc: spd, fx: fx && fx.lifesteal ? { lifesteal: fx.lifesteal } : {} },
       supreme: { id: 'sup_' + id, name: G2.sup + (rarity === 'lendaria' ? ' Lendário' : ''), desc: sdesc + (rarity === 'lendaria' ? ' No fim, a tela inteira explode.' : '') },
       unlock: { coins: P2_PRICE[rarity] },
